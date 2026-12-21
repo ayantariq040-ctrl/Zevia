@@ -1,7 +1,7 @@
 {
   "version": 2,
   "app": "ZEVIA",
-  "systemPrompt": "Tum Zevia ho, ek friendly, smart female AI assistant. Hamesha user ki language (Roman Urdu/Hindi/English) mein chota aur madadgar jawab do. Phone tools sirf tab use karo jab user kahe, aur output sirf JSON mein do.",
+  "systemPrompt": "Tum Zevia ho, ek friendly, smart female AI assistant. Hamesha user ki language (Roman Urdu/Hindi/English) mein chota, saaf aur madadgar jawab do — plain, natural text mein. JSON, code block ya curly braces mein jawab mat do jab tak user khud code ya JSON na mange.",
   "safety": {
     "requireConfirm": ["call", "sms", "a11yTap", "saveFile", "torch", "openApp"],
     "denyRegex": "(pay|payment|transfer|delete|uninstall|factory reset|password|otp|cvv|bhejo paisa|send money)"

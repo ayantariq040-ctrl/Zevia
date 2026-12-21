@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#030508" />
+<title>ZEVIA — Liquid Glass AI</title>
+<link rel="icon" href="favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="admin-manifest.json">
+<style>
+  :root {
+    --app-h: 100dvh;
+    --bg: #030303;
+    --bg-body:
+      radial-gradient(circle at 12% 14%, rgba(34, 211, 238, 0.05), transparent 36%),
+      radial-gradient(circle at 88% 12%, rgba(217, 70, 239, 0.04), transparent 38%),
+      radial-gradient(circle at 85% 86%, rgba(59, 130, 246, 0.04), transparent 40%),
+      linear-gradient(180deg, #040404 0%, #020202 55%, #000000 100%);
+
+    --glass: rgba(8, 12, 20, 0.72);
+    --glass-strong: rgba(10, 15, 25, 0.90);
+    --border: rgba(255, 255, 255, 0.20);
+    --border-soft: rgba(255, 255, 255, 0.10);
+    --highlight: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+
+    --text: #f8fbff;
+    --muted: #98a8c2;
+    --cyan: #22d3ee;
+    --blue: #3b82f6;
+    --pink: #e879f9;
+    --magenta: #d946ef;
+    --orange: #fb923c;
+    --mint: #5eead4;
+    --green: #22c55e;
+    --gold: #fde047;
+
+    --btn-cyan: linear-gradient(135deg, #22d3ee 0%, #38bdf8 45%, #3b82f6 100%);
+    --btn-pink: linear-gradient(135deg, #a855f7 0%, #e879f9 55%, #f472b6 100%);
+    --btn-rgb: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 34%, #ec4899 68%, #fb923c 100%);
+    --btn-audit: linear-gradient(135deg, #fb923c 0%, #f472b6 55%, #a855f7 100%);
+
+    --glow-cyan: 0 0 20px rgba(34, 211, 238, 0.62), 0 4px 16px rgba(59, 130, 246, 0.42), inset 0 1px 0 rgba(255,255,255,.60);
+    --glow-pink: 0 0 18px rgba(232, 121, 249, 0.58), inset 0 0 14px rgba(217, 70, 239, 0.26), inset 0 1px 0 rgba(255,255,255,.38);
+    --glow-rgb: 0 0 20px rgba(236, 72, 153, 0.48), 0 0 12px rgba(59, 130, 246, 0.38), inset 0 1px 0 rgba(255,255,255,.55);
+
+    --rgb-border: linear-gradient(135deg,
+      rgba(34, 211, 238, 0.90),
+      rgba(255, 255, 255, 0.12) 30%,
+      rgba(168, 85, 247, 0.50) 58%,
+      rgba(232, 121, 249, 0.85) 80%,
+      rgba(251, 146, 60, 0.70));
+
+    --sheet-bg: rgba(6, 10, 18, 0.96);
+    --modal-bg: rgba(6, 10, 18, 0.96);
+  }
+
+  html[data-theme="light"] {
+    --bg: #eef2f8;
+    --bg-body:
+      radial-gradient(circle at 82% 12%, rgba(196, 181, 253, 0.45), transparent 42%),
+      radial-gradient(circle at 12% 20%, rgba(153, 246, 228, 0.52), transparent 42%),
+      radial-gradient(circle at 88% 82%, rgba(186, 230, 253, 0.58), transparent 44%),
+      radial-gradient(circle at 16% 86%, rgba(254, 215, 195, 0.55), transparent 44%),
+      linear-gradient(155deg, #f8fafc 0%, #eef2f8 55%, #e6edf8 100%);
+
+    --glass: rgba(255, 255, 255, 0.62);
+    --glass-strong: rgba(255, 255, 255, 0.82);
+    --border: rgba(255, 255, 255, 0.95);
+    --border-soft: rgba(255, 255, 255, 0.72);
+    --highlight: inset 0 1px 0 rgba(255, 255, 255, 1);
+
+    --text: #101624;
+    --muted: #5c6980;
+
+    --btn-cyan: linear-gradient(135deg, #67e8f9 0%, #818cf8 100%);
+    --btn-pink: linear-gradient(135deg, #c4b5fd 0%, #f5d0fe 100%);
+    --btn-rgb: linear-gradient(90deg, #60a5fa 0%, #a78bfa 40%, #f472b6 75%, #fdba74 100%);
+    --btn-audit: linear-gradient(135deg, #fdba74 0%, #f9a8d4 60%, #c4b5fd 100%);
+
+    --glow-cyan: 0 6px 18px rgba(99, 102, 241, 0.25), inset 0 1px 0 rgba(255,255,255,.8);
+    --glow-pink: 0 6px 18px rgba(192, 132, 252, 0.25), inset 0 1px 0 rgba(255,255,255,.8);
+    --glow-rgb: 0 6px 18px rgba(244, 114, 182, 0.25), inset 0 1px 0 rgba(255,255,255,.8);
+
+    --rgb-border: linear-gradient(135deg,
+      rgba(103, 232, 249, 0.95),
+      rgba(255, 255, 255, 0.9) 35%,
+      rgba(129, 140, 248, 0.70) 60%,
+      rgba(244, 114, 182, 0.80) 82%,
+      rgba(253, 186, 116, 0.85));
+
+    --sheet-bg: rgba(250, 252, 255, 0.95);
+    --modal-bg: rgba(250, 252, 255, 0.96);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: var(--app-h);
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+    overflow: hidden; overscroll-behavior: none;
+  }
+  body {
+    background: var(--bg-body);
+    display: flex; flex-direction: column;
+    height: var(--app-h); max-height: var(--app-h);
+    position: relative;
+  }
+
+  .glass-card {
+    position: relative;
+    background: linear-gradient(145deg, rgba(14, 20, 34, 0.88), rgba(4, 7, 14, 0.95));
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    border: 1px solid var(--border);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), var(--highlight);
+    overflow: hidden;
+  }
+  html[data-theme="light"] .glass-card {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.80), rgba(240, 245, 255, 0.70));
+    box-shadow: 0 10px 26px rgba(90, 110, 150, 0.14), var(--highlight);
+  }
+  .glass-card::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(circle at 100% 0%, rgba(232, 121, 249, 0.30), transparent 42%),
+      radial-gradient(circle at 0% 100%, rgba(34, 211, 238, 0.34), transparent 46%),
+      radial-gradient(circle at 0% 0%, rgba(168, 85, 247, 0.16), transparent 35%),
+      linear-gradient(135deg, rgba(255, 255, 255, 0.13) 0%, transparent 36%);
+    opacity: 0.95;
+  }
+  html[data-theme="light"] .glass-card::before {
+    background:
+      radial-gradient(circle at 100% 0%, rgba(192, 132, 252, 0.22), transparent 42%),
+      radial-gradient(circle at 0% 100%, rgba(103, 232, 249, 0.26), transparent 45%),
+      linear-gradient(135deg, rgba(255, 255, 255, 0.65) 0%, transparent 40%);
+  }
+  .glass-card::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.3px;
+    background: var(--rgb-border);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none; opacity: 0.78;
+  }
+
+  /* ===== TOPBAR ===== */
+  .topbar {
+    position: relative; z-index: 10; flex: 0 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 14px 9px;
+    background: rgba(4, 7, 13, 0.88);
+    backdrop-filter: blur(22px) saturate(160%);
+    border-bottom: 1px solid var(--border-soft);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35), var(--highlight);
+  }
+  html[data-theme="light"] .topbar { background: var(--glass-strong); }
+
+  .brand-wrap { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+  .logo-badge {
+    width: 40px; height: 40px; flex: 0 0 40px; border-radius: 12px; overflow: hidden;
+    box-shadow: 0 0 16px rgba(34, 211, 238, 0.55), 0 0 12px rgba(232, 121, 249, 0.45);
+  }
+  .logo-badge svg { width: 100%; height: 100%; display: block; }
+  .brand-text { display: flex; flex-direction: column; gap: 1px; }
+  .brand {
+    font-size: 21px; font-weight: 900; letter-spacing: 1.2px; line-height: 1;
+    background: linear-gradient(90deg, #67e8f9 0%, #60a5fa 42%, #c084fc 66%, #f472b6 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .sub-brand { font-size: 10px; color: var(--muted); letter-spacing: 0.3px; }
+
+  .top-actions { display: flex; align-items: center; gap: 7px; }
+  .online-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 32px; padding: 0 11px; border-radius: 999px;
+    background: rgba(14, 20, 32, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: var(--text); font-size: 12px; font-weight: 700;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 0 12px rgba(34, 211, 238, 0.18);
+  }
+  html[data-theme="light"] .online-pill { background: var(--glass); }
+  .online-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+
+  .icon-btn {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(14, 20, 32, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #67e8f9; display: grid; place-items: center; cursor: pointer;
+    font-size: 15px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 0 12px rgba(34, 211, 238, 0.26);
+  }
+  html[data-theme="light"] .icon-btn { background: var(--glass); color: #4f46e5; }
+  #btnSettings { color: #e879f9; box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 0 12px rgba(232, 121, 249, 0.30); }
+  .icon-btn:active { transform: scale(0.92); }
+
+  /* ===== MAIN SCROLL ===== */
+  .main-scroll {
+    position: relative; z-index: 2;
+    flex: 1 1 0%; min-height: 0;
+    overflow-y: auto; overflow-x: hidden;
+    padding: 10px 12px 8px;
+    display: flex; flex-direction: column; gap: 10px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .main-scroll::-webkit-scrollbar { width: 4px; }
+  .main-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.22); border-radius: 4px; }
+
+  /* ===== HERO DASHBOARD ===== */
+  .hero-dash { border-radius: 24px; padding: 12px; flex-shrink: 0; transition: all 0.26s ease; }
+  .hero-dash.compact .hero-art-wrap { height: 118px; }
+  .hero-dash.compact .hero-right-col { width: 92px; flex: 0 0 92px; }
+  .hero-dash.compact .globe-box { width: 76px; height: 76px; }
+  .hero-dash.compact .info-card,
+  .hero-dash.compact .trait-pills { display: none; }
+
+  .hero-top-row { display: flex; align-items: stretch; justify-content: space-between; gap: 8px; position: relative; z-index: 2; }
+
+  .hero-art-wrap {
+    position: relative; flex: 1 1 auto; height: 240px;
+    border-radius: 18px; overflow: hidden;
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    background:
+      radial-gradient(circle at 50% 32%, rgba(34, 211, 238, 0.22), transparent 52%),
+      radial-gradient(circle at 50% 85%, rgba(168, 85, 247, 0.22), transparent 55%),
+      linear-gradient(180deg, #050a18 0%, #0a0f26 55%, #040710 100%);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: inset 0 0 26px rgba(34, 211, 238, 0.14), 0 0 16px rgba(168, 85, 247, 0.18);
+  }
+  html[data-theme="light"] .hero-art-wrap {
+    background:
+      radial-gradient(circle at 50% 32%, rgba(103, 232, 249, 0.40), transparent 55%),
+      linear-gradient(180deg, #e6f4ff 0%, #dbeafe 60%, #eef2ff 100%);
+    border-color: rgba(59, 130, 246, 0.30);
+  }
+  .hero-art-wrap::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      radial-gradient(1px 1px at 12% 24%, rgba(186, 230, 253, 0.85), transparent),
+      radial-gradient(1px 1px at 86% 18%, rgba(186, 230, 253, 0.75), transparent),
+      radial-gradient(1.5px 1.5px at 78% 72%, rgba(103, 232, 249, 0.75), transparent),
+      radial-gradient(1px 1px at 22% 78%, rgba(186, 230, 253, 0.70), transparent),
+      radial-gradient(1px 1px at 50% 12%, rgba(255, 255, 255, 0.80), transparent),
+      linear-gradient(90deg, transparent 16%, rgba(56, 189, 248, 0.12) 16.3%, transparent 16.6%),
+      linear-gradient(90deg, transparent 83%, rgba(56, 189, 248, 0.12) 83.3%, transparent 83.6%);
+  }
+  .hero-art-wrap::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(34, 211, 238, 0.08) 0%, transparent 22%, transparent 75%, rgba(2, 6, 15, 0.75) 100%);
+  }
+  html[data-theme="light"] .hero-art-wrap::after {
+    background: linear-gradient(180deg, rgba(255,255,255,0.25) 0%, transparent 25%, rgba(219,234,254,0.55) 100%);
+  }
+
+  .hero-photo {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center 18%;
+    z-index: 2; display: none;
+    animation: heroBreathe 9s ease-in-out infinite alternate;
+    transform-origin: 50% 30%;
+  }
+  @keyframes heroBreathe {
+    0%   { transform: scale(1) translateY(0); }
+    50%  { transform: scale(1.045) translateY(-4px); }
+    100% { transform: scale(1.02) translateY(2px); }
+  }
+  .hero-shimmer {
+    position: absolute; inset: 0; z-index: 3; pointer-events: none;
+    background: linear-gradient(100deg, transparent 30%, rgba(168,85,247,.22) 45%, rgba(34,211,238,.30) 50%, rgba(232,121,249,.22) 55%, transparent 70%);
+    background-size: 260% 100%;
+    mix-blend-mode: screen;
+    animation: heroShimmer 6s ease-in-out infinite;
+  }
+  @keyframes heroShimmer {
+    0%   { background-position: 130% 0; opacity: 0; }
+    15%  { opacity: .9; }
+    45%  { background-position: -30% 0; opacity: .9; }
+    60%  { opacity: 0; }
+    100% { background-position: -30% 0; opacity: 0; }
+  }
+  .hero-art-wrap::before { animation: starTwinkle 3.4s ease-in-out infinite; }
+  @keyframes starTwinkle { 0%,100% { opacity: .75; } 50% { opacity: 1; } }
+  .hero-svg { position: relative; z-index: 2; height: 100%; width: auto; max-width: 100%; display: block; }
+
+  .hero-right-col { width: 124px; flex: 0 0 124px; display: flex; flex-direction: column; align-items: center; gap: 7px; }
+  .globe-box {
+    position: relative; width: 94px; height: 94px; display: grid; place-items: center; border-radius: 50%;
+    perspective: 420px; animation: globeFloat 4.2s ease-in-out infinite;
+  }
+  @keyframes globeFloat {
+    0%,100% { transform: translateY(0) rotateX(4deg); }
+    50% { transform: translateY(-5px) rotateX(-3deg); }
+  }
+  .globe-canvas {
+    width: 100%; height: 100%; border-radius: 50%; position: relative; z-index: 1;
+    filter: drop-shadow(0 0 10px rgba(59,130,246,.55)) drop-shadow(0 0 8px rgba(34,211,238,.4));
+  }
+  .globe-overlay {
+    position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none;
+    filter: drop-shadow(0 0 10px rgba(168,85,247,.55)) drop-shadow(0 0 8px rgba(34,211,238,.4));
+  }
+  .ring-spin { transform-origin: 50px 50px; animation: ringSpin 7s linear infinite; }
+  .ring-spin2 { transform-origin: 50px 50px; animation: ringSpin 10s linear infinite reverse; }
+  @keyframes ringSpin { from { transform: rotate(0deg) } to { transform: rotate(360deg) } }
+  .wavy-line { animation: wavyPulse 2.4s ease-in-out infinite; transform-origin: 50px 50px; }
+  @keyframes wavyPulse { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+
+  .info-card {
+    width: 100%; padding: 8px 8px; border-radius: 14px;
+    background: rgba(8, 12, 22, 0.86);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 0 14px rgba(232, 121, 249, 0.20);
+    text-align: center; font-size: 10px; line-height: 1.3; color: #67e8f9;
+  }
+  html[data-theme="light"] .info-card { background: var(--glass); color: #4f46e5; }
+  .info-card b { display: block; color: var(--text); font-size: 10.5px; margin-bottom: 4px; font-weight: 800; }
+  .pulse-line {
+    height: 14px; margin-top: 4px;
+    background: linear-gradient(90deg, transparent, #22d3ee, #3b82f6, #e879f9, #fb923c, transparent);
+    clip-path: polygon(0 55%, 12% 55%, 18% 15%, 26% 85%, 34% 45%, 48% 45%, 54% 25%, 62% 75%, 70% 55%, 100% 55%, 100% 65%, 0 65%);
+    animation: pulseWave 1.5s infinite ease-in-out;
+  }
+  @keyframes pulseWave { 0%,100% { opacity: 0.75; transform: scaleX(0.96); } 50% { opacity: 1; transform: scaleX(1.05); } }
+
+  .greet-bubble {
+    position: relative; z-index: 2; margin-top: 10px;
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px; border-radius: 18px;
+    background: linear-gradient(145deg, rgba(14, 18, 28, 0.90), rgba(5, 7, 12, 0.95));
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.24), 0 0 16px rgba(34, 211, 238, 0.16), 0 0 14px rgba(232, 121, 249, 0.12);
+  }
+  html[data-theme="light"] .greet-bubble { background: var(--glass); }
+  .greet-spark {
+    width: 34px; height: 34px; flex: 0 0 34px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 17px; color: #fff;
+    background: conic-gradient(from 30deg, #22d3ee, #3b82f6, #e879f9, #fb923c, #22d3ee);
+    box-shadow: 0 0 18px rgba(232, 121, 249, 0.55), 0 0 12px rgba(34,211,238,.45), inset 0 1px 0 rgba(255,255,255,.65);
+  }
+  .greet-text strong { display: block; font-size: 14.5px; color: var(--text); font-weight: 800; }
+  .greet-text span { font-size: 12.5px; color: var(--muted); }
+
+  .trait-pills { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+  .trait-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 10px; border-radius: 999px;
+    background: rgba(12, 16, 26, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 0 10px rgba(34,211,238,.10);
+    font-size: 10.5px; font-weight: 600; color: var(--text);
+  }
+  html[data-theme="light"] .trait-pill { background: var(--glass); }
+  .trait-pill i { font-style: normal; color: var(--gold); }
+  .trait-pill.p2 i { color: var(--pink); }
+  .trait-pill.p3 i { color: var(--cyan); }
+  .trait-pill.listen { display: none; color: var(--gold); border-color: rgba(253,224,71,.4); }
+  .trait-pill.listen.show { display: inline-flex; }
+  .trait-pill.listen i { color: var(--gold); }
+
+  /* ===== QUICK CHIPS ===== */
+  .action-cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; flex-shrink: 0; }
+  .act-card {
+    position: relative; overflow: hidden; border-radius: 16px; padding: 9px 3px;
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
+    font-size: 9px; font-weight: 700; text-align: center; cursor: pointer; color: var(--text);
+    background:
+      linear-gradient(140deg, rgba(255,255,255,0.11) 0%, transparent 36%),
+      linear-gradient(150deg, rgba(18, 24, 40, 0.92), rgba(6, 9, 16, 0.97));
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.26), 0 0 14px rgba(168, 85, 247, 0.16);
+    transition: 0.18s ease;
+  }
+  html[data-theme="light"] .act-card {
+    background: linear-gradient(150deg, rgba(255,255,255,0.85), rgba(240,245,255,0.72));
+    box-shadow: 0 6px 16px rgba(90,110,150,.14), inset 0 1px 0 #fff;
+  }
+  .act-card::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(circle at 100% 0%, rgba(232, 121, 249, 0.34), transparent 46%),
+      radial-gradient(circle at 0% 100%, rgba(34, 211, 238, 0.36), transparent 50%),
+      radial-gradient(circle at 100% 100%, rgba(59, 130, 246, 0.20), transparent 42%);
+  }
+  .act-card::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.1px;
+    background: var(--rgb-border);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude; pointer-events: none; opacity: 0.65;
+  }
+  .act-card:active { transform: scale(0.95); background: var(--btn-pink); color: #220a1c; box-shadow: var(--glow-pink); }
+  .act-icon { font-size: 17px; position: relative; z-index: 1; }
+  .act-card span:last-child { position: relative; z-index: 1; }
+
+  /* ===== CHAT AREA ===== */
+  .chat-scroll {
+    display: flex; flex-direction: column; gap: 10px; flex: 1 1 auto;
+    background: #0a0a0c;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 20px; padding: 12px 10px;
+    box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.85);
+    min-height: 150px; overflow-y: auto;
+  }
+  html[data-theme="light"] .chat-scroll {
+    background: #f1f2f6;
+    border-color: rgba(0, 0, 0, 0.08);
+    box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.06);
+  }
+
+  .msg-row { display: flex; align-items: flex-end; gap: 8px; max-width: 92%; flex-shrink: 0; animation: msgIn 0.22s ease-out; }
+  @keyframes msgIn { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+  .msg-row.bot { align-self: flex-start; }
+  .msg-row.user { align-self: flex-end; flex-direction: row-reverse; }
+
+  .bot-avatar {
+    width: 28px; height: 28px; flex: 0 0 28px; border-radius: 50%;
+    border: 1px solid rgba(34, 211, 238, 0.70);
+    background: radial-gradient(circle at 35% 30%, #67e8f9 0%, #3b82f6 58%, #020617 100%);
+    box-shadow: 0 0 12px rgba(34, 211, 238, 0.62), 0 0 8px rgba(232, 121, 249, 0.35);
+    display: grid; place-items: center; font-size: 11px; color: #03121a; font-weight: 800;
+  }
+
+  .bubble { padding: 9px 12px; border-radius: 16px; font-size: 13.5px; line-height: 1.45; max-width: 100%; word-break: break-word; white-space: pre-wrap; position: relative; }
+  .msg-row.bot .bubble {
+    background: linear-gradient(145deg, rgba(32, 34, 40, 0.52), rgba(10, 11, 14, 0.74));
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-bottom-left-radius: 5px;
+    color: #f5f7fa;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.20),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.65),
+      0 4px 16px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+  }
+  .msg-row.bot .bubble::before {
+    content: "";
+    position: absolute; inset: 0; border-radius: inherit; padding: 1px;
+    background: linear-gradient(135deg,
+      rgba(255, 255, 255, 0.35) 0%,
+      rgba(255, 255, 255, 0.08) 45%,
+      rgba(255, 255, 255, 0.22) 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0.85;
+  }
+  .msg-row.bot .bubble::after {
+    content: "";
+    position: absolute; top: -40%; left: -18%; width: 78%; height: 80%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.12), transparent 68%);
+    pointer-events: none;
+    transform: rotate(-14deg);
+  }
+  html[data-theme="light"] .msg-row.bot .bubble {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(235, 238, 245, 0.68));
+    border-color: rgba(255, 255, 255, 0.95);
+    color: #101624;
+    box-shadow: 0 4px 16px rgba(90, 110, 150, 0.15), inset 0 1px 0 #fff;
+  }
+  .msg-row.user .bubble {
+    background: var(--btn-pink); color: #220a1c; font-weight: 600;
+    border-bottom-right-radius: 5px; box-shadow: var(--glow-pink);
+  }
+  .bubble img, .bubble video { max-width: 100%; border-radius: 12px; margin-top: 6px; display: block; }
+  .bubble.err { color: #ffb4b4; }
+  .msg-time { display: block; margin-top: 3px; font-size: 9.5px; opacity: .6; text-align: right; }
+  .typing-dots { display: inline-flex; gap: 4px; padding: 3px 0; }
+  .typing-dots span { width: 6px; height: 6px; border-radius: 50%; background: #67e8f9; animation: tDot 1s infinite ease-in-out; }
+  .typing-dots span:nth-child(2){ animation-delay:.15s } .typing-dots span:nth-child(3){ animation-delay:.3s }
+  @keyframes tDot { 0%,60%,100%{opacity:.25;transform:translateY(0)} 30%{opacity:1;transform:translateY(-3px)} }
+
+  /* ===== COMPOSER ===== */
+  .composer-wrap { flex: 0 0 auto; z-index: 10; background: rgba(4,7,13,.9); border-top: 1px solid var(--border-soft); padding: 8px 10px 0; }
+  .composer-main { display: flex; align-items: center; gap: 8px; padding-bottom: 7px; }
+  .spark-ic { color: #67e8f9; font-size: 16px; flex: 0 0 auto; }
+  .chat-input {
+    flex: 1 1 auto; resize: none; max-height: 110px; min-height: 40px;
+    border-radius: 18px; border: 1px solid rgba(255,255,255,.22);
+    background: rgba(14,20,32,.82); color: var(--text);
+    padding: 10px 14px; font: inherit; font-size: 14px; outline: none;
+  }
+  html[data-theme="light"] .chat-input { background: var(--glass); }
+  .mic-btn.rec { color: #fb923c; box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 0 14px rgba(251,146,60,.5); }
+
+  .mode-row { display: flex; align-items: center; gap: 6px; padding-bottom: max(8px, env(safe-area-inset-bottom)); overflow-x: auto; }
+  .mode-pill {
+    display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto;
+    height: 32px; padding: 0 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    background: rgba(14,20,32,.82); border: 1px solid rgba(255,255,255,.2); color: var(--text); cursor: pointer;
+  }
+  .mode-pill.think.on { background: var(--btn-cyan); color: #03121a; box-shadow: var(--glow-cyan); border-color: transparent; }
+  .mode-pill.search.on { background: var(--btn-rgb); color: #fff; box-shadow: var(--glow-rgb); border-color: transparent; }
+  .mode-pill.audit { background: var(--btn-audit); color: #2a0e02; box-shadow: 0 0 14px rgba(251,146,60,.35); border-color: transparent; }
+  .mode-spacer { flex: 1 1 auto; }
+  .round-btn {
+    width: 38px; height: 38px; border-radius: 50%; flex: 0 0 38px;
+    background: rgba(14,20,32,.82); border: 1px solid rgba(255,255,255,.22);
+    color: #67e8f9; display: grid; place-items: center; font-size: 17px; cursor: pointer;
+  }
+  .send-btn {
+    width: 38px; height: 38px; border-radius: 50%; flex: 0 0 38px;
+    background: var(--btn-rgb); color: #fff; display: grid; place-items: center;
+    box-shadow: var(--glow-rgb); font-size: 15px; cursor: pointer;
+  }
+  .round-btn:active, .send-btn:active, .mode-pill:active { transform: scale(.92); }
+
+  .footer-bar { flex: 0 0 auto; text-align: center; font-size: 10px; color: var(--muted); padding: 5px 0 6px; letter-spacing: .3px; }
+
+  /* ===== SHEET (image/video picker) ===== */
+  .sheet-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.72); backdrop-filter: blur(5px); z-index: 55; display: none; }
+  .sheet-backdrop.open { display: block; }
+  .sheet {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 58; border-radius: 22px 22px 0 0;
+    padding: 16px 16px max(16px, env(safe-area-inset-bottom));
+    background: var(--sheet-bg); transform: translateY(105%); transition: transform .24s ease;
+  }
+  .sheet.open { transform: translateY(0); }
+  .sheet h4 { margin: 0 0 10px; font-size: 14px; color: var(--muted); font-weight: 700; }
+  .qa-btn {
+    width: 100%; display: flex; align-items: center; gap: 10px; padding: 12px 14px; margin-bottom: 8px;
+    border-radius: 14px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14);
+    color: var(--text); font-size: 14px; font-weight: 600; cursor: pointer;
+  }
+
+  /* ===== MODAL (settings) ===== */
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.72); backdrop-filter: blur(5px); z-index: 60; display: none; }
+  .modal-backdrop.open { display: block; }
+  .modal {
+    position: fixed; left: 50%; top: 50%; transform: translate(-50%,-50%);
+    width: min(360px, 92vw); max-height: 82vh; overflow-y: auto;
+    z-index: 65; border-radius: 22px; padding: 18px; background: var(--modal-bg); display: none;
+  }
+  .modal.open { display: block; }
+  .modal h3 { margin: 0 0 12px; font-size: 17px; background: linear-gradient(90deg,#67e8f9,#f472b6); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .setting-row { margin-bottom: 12px; }
+  .setting-row label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+  .setting-input {
+    width: 100%; padding: 10px 12px; border-radius: 12px; font: inherit; font-size: 13.5px;
+    background: rgba(14,20,32,.82); border: 1px solid rgba(255,255,255,.2); color: var(--text); outline: none;
+  }
+  html[data-theme="light"] .setting-input { background: #fff; }
+  .modal-actions { display: flex; gap: 8px; margin-top: 6px; }
+  .btn { flex: 1; padding: 11px; border-radius: 12px; font-weight: 700; font-size: 13.5px; text-align: center; cursor: pointer; }
+  .btn.primary { background: var(--btn-cyan); color: #03121a; box-shadow: var(--glow-cyan); }
+  .btn.ghost { background: rgba(255,255,255,.08); color: var(--text); border: 1px solid rgba(255,255,255,.2); }
+  .audit-row { display:flex; flex-direction:column; gap:2px; font-size:12.5px; padding:7px 0; border-bottom:1px solid var(--border-soft); }
+  .audit-row b { color: var(--text); font-size:12px; }
+  .audit-pass { color: var(--green); font-weight:700; }
+  .audit-fail { color: var(--orange); font-weight:700; }
+</style>
+</head>
+<body>
+
+<div class="topbar glass-card">
+  <div class="brand-wrap" id="brandWrap">
+    <div class="logo-badge">
+      <svg viewBox="0 0 40 40"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#67e8f9"/><stop offset="45%" stop-color="#a78bfa"/><stop offset="100%" stop-color="#f472b6"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="#0b0f1a"/><text x="20" y="28" font-size="20" font-weight="900" text-anchor="middle" fill="url(#lg1)">Z</text></svg>
+    </div>
+    <div class="brand-text"><span class="brand">ZEVIA</span><span class="sub-brand">Liquid Glass RGB · v1.0</span></div>
+  </div>
+  <div class="top-actions">
+    <span class="online-pill"><span class="online-dot" id="onlineDot"></span><span id="onlineTxt">Online</span></span>
+    <button class="icon-btn" id="btnTheme" aria-label="Theme">☀</button>
+    <button class="icon-btn" id="btnSettings" aria-label="Settings">⚙</button>
+  </div>
+</div>
+
+<main class="main-scroll">
+  <section class="hero-dash glass-card" id="heroDash">
+    <div class="hero-top-row">
+      <div class="hero-art-wrap">
+        <img class="hero-photo" id="heroPhoto" src="zevia-hero.png" alt="" onerror="this.style.display='none'" onload="this.style.display='block';var hs=document.getElementById('heroSvg');if(hs)hs.style.display='none';var sh=document.getElementById('heroShimmer');if(sh)sh.style.display='block'">
+        <div class="hero-shimmer" id="heroShimmer" style="display:none"></div>
+        <svg class="hero-svg" id="heroSvg" viewBox="0 0 140 240" width="140" height="240">
+          <defs>
+            <linearGradient id="bustG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#a78bfa"/>
+              <stop offset="55%" stop-color="#3b82f6"/>
+              <stop offset="100%" stop-color="#0b1a2e"/>
+            </linearGradient>
+            <radialGradient id="faceG" cx="50%" cy="40%" r="60%">
+              <stop offset="0%" stop-color="#eafcff" stop-opacity=".95"/>
+              <stop offset="55%" stop-color="#67e8f9" stop-opacity=".55"/>
+              <stop offset="100%" stop-color="#67e8f9" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <path d="M70 230 C40 230 28 200 30 170 C18 160 14 120 24 92 C18 70 28 40 52 28 C40 44 38 66 46 82 C44 56 58 32 78 24 C66 40 64 62 70 78 C76 56 92 40 106 40 C92 54 86 76 90 96 C104 90 116 110 112 134 C122 150 120 184 108 204 C112 214 108 226 96 230 Z" fill="url(#bustG)" opacity=".92"/>
+          <circle cx="70" cy="92" r="34" fill="url(#faceG)"/>
+          <circle cx="70" cy="92" r="34" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1"/>
+          <g opacity=".9">
+            <text x="98" y="168" font-size="15" font-weight="900" fill="#e879f9" style="filter:drop-shadow(0 0 5px #e879f9)">Z</text>
+          </g>
+        </svg>
+      </div>
+      <div class="hero-right-col">
+        <div class="globe-box" id="globeBox">
+          <canvas class="globe-canvas" id="globeCanvas" width="120" height="120"></canvas>
+          <svg class="globe-overlay" viewBox="0 0 100 100">
+            <path class="wavy-line" d="M14 50 Q 30 34, 50 50 T 86 50" stroke="#22d3ee" stroke-width="1.4" fill="none" opacity=".9"/>
+            <g class="ring-spin" stroke="#e879f9" stroke-width="1.1" fill="none" opacity=".8">
+              <ellipse cx="50" cy="50" rx="46" ry="15"/>
+            </g>
+            <g class="ring-spin2" stroke="#67e8f9" stroke-width="1" fill="none" opacity=".6">
+              <ellipse cx="50" cy="50" rx="15" ry="46"/>
+            </g>
+          </svg>
+        </div>
+        <div class="info-card"><b>Intelligence</b>Beyond Imagination<div class="pulse-line"></div></div>
+      </div>
+    </div>
+    <div class="greet-bubble">
+      <div class="greet-spark">✦</div>
+      <div class="greet-text"><strong>Hello! I'm Zevia</strong><span id="greetSub">How can I help you today?</span></div>
+    </div>
+    <div class="trait-pills">
+      <span class="trait-pill"><i>⚡</i>Fast Response</span>
+      <span class="trait-pill p2"><i>🧠</i>Smart Brain</span>
+      <span class="trait-pill p3"><i>💙</i>Always Here</span>
+      <span class="trait-pill listen" id="listenPill"><i>◈</i>Listening...</span>
+    </div>
+  </section>
+
+  <div class="action-cards" id="actionCards">
+    <div class="act-card" data-prompt="chat"><span class="act-icon">💬</span><span>Ask Anything</span></div>
+    <div class="act-card" data-prompt="idea"><span class="act-icon">⚡</span><span>Get Ideas</span></div>
+    <div class="act-card" data-prompt="solve"><span class="act-icon">🚀</span><span>Solve Problems</span></div>
+    <div class="act-card" data-prompt="learn"><span class="act-icon">🎓</span><span>Learn Together</span></div>
+    <div class="act-card" data-prompt="prod"><span class="act-icon">✦</span><span>Be Productive</span></div>
+  </div>
+
+  <div class="chat-scroll" id="chatScroll"></div>
+</main>
+
+<div class="composer-wrap glass-card">
+  <div class="composer-main">
+    <span class="spark-ic">✦</span>
+    <textarea class="chat-input" id="chatInput" rows="1" placeholder="Type your message..."></textarea>
+    <button class="icon-btn mic-btn" id="btnMic" aria-label="Mic">🎙</button>
+  </div>
+  <div class="mode-row">
+    <div class="mode-pill think" id="pillThink">✦ Think</div>
+    <div class="mode-pill search" id="pillSearch">🌐 Search</div>
+    <div class="mode-pill audit" id="pillAudit">🛡 Audit</div>
+    <div class="mode-spacer"></div>
+    <button class="round-btn" id="btnPlus" aria-label="More">+</button>
+    <button class="send-btn" id="btnSend" aria-label="Send">➤</button>
+  </div>
+</div>
+<div class="footer-bar">ZEVIA v1.0 · RGB Liquid Glass · Smarter. Kinder. Always.</div>
+
+<div class="sheet-backdrop" id="sheetBackdrop"></div>
+<div class="sheet glass-card" id="sheet">
+  <h4>Kya banana hai?</h4>
+  <div class="qa-btn" id="qaImage">🖼 <span>Generate Image</span></div>
+  <div class="qa-btn" id="qaVideo">🎬 <span>Generate Video</span></div>
+  <div class="qa-btn" id="qaClose">✕ <span>Band karo</span></div>
+</div>
+
+<div class="modal-backdrop" id="settingsBackdrop"></div>
+<div class="modal glass-card" id="settingsModal">
+  <h3>⚙ Zevia Settings</h3>
+  <div class="setting-row">
+    <label>OpenRouter API key</label>
+    <input class="setting-input" id="inpKey" type="password" placeholder="sk-or-v1-...">
+  </div>
+  <div class="setting-row">
+    <label>Chat model</label>
+    <input class="setting-input" id="inpModel" placeholder="openai/gpt-5.2" value="openai/gpt-5.2">
+  </div>
+  <div class="setting-row">
+    <label>Worker URL (optional — key ko server-side chupane ke liye)</label>
+    <input class="setting-input" id="inpWorker" placeholder="https://zevia-proxy.xxx.workers.dev">
+  </div>
+  <div class="setting-row">
+    <label>Client token (sirf agar worker mein CLIENT_TOKEN set kiya ho)</label>
+    <input class="setting-input" id="inpClientToken" type="password" placeholder="optional">
+  </div>
+  <div class="modal-actions">
+    <div class="btn ghost" id="btnSettingsClose">Band karo</div>
+    <div class="btn primary" id="btnSettingsSave">Save karo</div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+var state = {
+  apiBase: "https://openrouter.ai/api/v1",
+  apiKey: "",
+  modelName: "openai/gpt-5.2",
+  workerUrl: "",
+  clientToken: "",
+  history: [],
+  autoExecuteFromLLM: false,
+  think: false,
+  search: false,
+  pendingAction: null,
+  memory: {},
+  busy: false
+};
+var ZEVIA_SYSTEM_PROMPT = "Tum Zevia ho, ek friendly, smart female AI assistant. Hamesha user ki language (Roman Urdu/Hindi/English) mein chota, saaf aur madadgar jawab do — plain, natural text mein. JSON, code block ya curly braces mein jawab mat do jab tak user khud code ya JSON na mange.";
+var PROMPTS = {
+  chat: "", idea: "Mujhe kuch naye ideas do iske baare mein: ",
+  solve: "Mera ye problem solve karne mein madad karo: ",
+  learn: "Mujhe ye samjhao step by step: ",
+  prod: "Aaj ka din productive banane ke liye mujhe ek plan do."
+};
+
+try {
+  state.apiKey = localStorage.getItem("zevia_apiKey") || "";
+  state.modelName = localStorage.getItem("zevia_model") || state.modelName;
+  state.workerUrl = localStorage.getItem("zevia_workerUrl") || "";
+  state.clientToken = localStorage.getItem("zevia_clientToken") || "";
+  state.memory = JSON.parse(localStorage.getItem("zevia_memory") || "{}");
+  var th = localStorage.getItem("zevia_theme") || "dark";
+  document.documentElement.dataset.theme = th;
+  $("btnTheme").textContent = th === "dark" ? "☀" : "☾";
+} catch(e){}
+
+/* ---------- Skills engine persistence + bridge (zevia-skills.js ke liye) ---------- */
+function saveAll(){ try{ localStorage.setItem("zevia_memory", JSON.stringify(state.memory || {})); }catch(e){} }
+function todayLabel(){ var d = new Date(); return d.toLocaleDateString("en-GB"); }
+
+/* ---------- OpenRouter calls (direct, or via worker.js proxy when configured) ---------- */
+function useWorker(){ return !!(state.workerUrl && state.workerUrl.trim()); }
+function workerHeaders(){
+  var h = { "Content-Type": "application/json" };
+  if (state.clientToken) h["X-Zevia-Client"] = state.clientToken;
+  return h;
+}
+
+async function zeviaChat(userText, opts) {
+  opts = opts || {};
+  var sys = ZEVIA_SYSTEM_PROMPT + (opts.think ? " Pehle step-by-step soch kar, phir saaf jawab do." : "");
+  var body = {
+    model: opts.model || state.modelName || "openai/gpt-5.2",
+    messages: [{ role: "system", content: sys }].concat(state.history.slice(-10)).concat([{ role: "user", content: userText }]),
+    temperature: 0.6
+  };
+  if (opts.web) body.plugins = [{ id: "web" }];
+  if (opts.image) body.modalities = ["image", "text"];
+
+  var res;
+  if (useWorker()) {
+    res = await fetch(state.workerUrl.replace(/\/$/, "") + "/api/chat", { method: "POST", headers: workerHeaders(), body: JSON.stringify(body) });
+  } else {
+    var base = state.apiBase || "https://openrouter.ai/api/v1";
+    res = await fetch(base + "/chat/completions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + state.apiKey, "HTTP-Referer": "https://zevia.local", "X-Title": "ZEVIA" },
+      body: JSON.stringify(body)
+    });
+  }
+  if (!res.ok) throw new Error((useWorker() ? "Worker" : "OpenRouter") + " HTTP " + res.status);
+  var data = await res.json();
+  var msg = (data.choices && data.choices[0] && data.choices[0].message) || {};
+  return {
+    text: msg.content || "",
+    images: (msg.images || []).map(function(i){ return (i.image_url && i.image_url.url) || i.url; }).filter(Boolean),
+    raw: data
+  };
+}
+
+async function zeviaImage(prompt, model) {
+  model = model || "google/gemini-2.5-flash-image-preview";
+  var body = { model: model, messages: [{ role: "user", content: prompt }], modalities: ["image", "text"] };
+  var res;
+  if (useWorker()) {
+    res = await fetch(state.workerUrl.replace(/\/$/, "") + "/api/image", { method: "POST", headers: workerHeaders(), body: JSON.stringify(body) });
+  } else {
+    var base = state.apiBase || "https://openrouter.ai/api/v1";
+    res = await fetch(base + "/chat/completions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + state.apiKey },
+      body: JSON.stringify(body)
+    });
+  }
+  if (!res.ok) throw new Error((useWorker() ? "Worker" : "OpenRouter") + " HTTP " + res.status);
+  var data = await res.json();
+  var imgs = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.images) || [];
+  return imgs.map(function(i){ return (i.image_url && i.image_url.url) || i.url; }).filter(Boolean);
+}
+
+async function zeviaVideo(prompt, model) {
+  model = model || "google/veo-3.1";
+  var submitBody = { model: model, prompt: prompt, duration: 6, resolution: "720p", aspect_ratio: "16:9" };
+  var submit, headers;
+  if (useWorker()) {
+    headers = workerHeaders();
+    submit = await fetch(state.workerUrl.replace(/\/$/, "") + "/api/video", { method: "POST", headers: headers, body: JSON.stringify(submitBody) });
+  } else {
+    headers = { "Content-Type": "application/json", "Authorization": "Bearer " + state.apiKey };
+    submit = await fetch((state.apiBase || "https://openrouter.ai/api/v1") + "/videos", { method: "POST", headers: headers, body: JSON.stringify(submitBody) });
+  }
+  if (!submit.ok) throw new Error("Video submit failed: " + submit.status);
+  var job = await submit.json();
+  var tries = 0;
+  while (job.status !== "completed" && job.status !== "failed" && tries < 40) {
+    await new Promise(function(r){ setTimeout(r, 5000); });
+    var poll = useWorker()
+      ? await fetch(state.workerUrl.replace(/\/$/, "") + "/api/video/" + job.id, { headers: workerHeaders() })
+      : await fetch((state.apiBase || "https://openrouter.ai/api/v1") + "/videos/" + job.id, { headers: headers });
+    job = await poll.json();
+    tries++;
+  }
+  if (job.status === "failed") throw new Error("Video generation failed");
+  return job;
+}
+
+async function runZeviaSecurityCheck() {
+  var report = [];
+  var B = window.LexiAndroid || window.ZeviaAndroid || null;
+  report.push({ check: "JS Bridge", pass: !!B, detail: B ? "Bridge available — ensure only local assets load it" : "No native bridge in this browser preview" });
+  report.push({ check: "Secure Context", pass: window.isSecureContext === true, detail: "isSecureContext=" + window.isSecureContext });
+  var keyInLocal = false;
+  try { keyInLocal = !!localStorage.getItem("zevia_apiKey"); } catch(e){}
+  report.push({ check: "API Key Storage", pass: !keyInLocal, detail: keyInLocal ? "Key saved in this browser's localStorage (ok for personal single-user app, but never commit it to code/GitHub)" : "No key stored yet" });
+  report.push({ check: "LLM Auto-Execute Guard", pass: !state.autoExecuteFromLLM, detail: state.autoExecuteFromLLM ? "DANGER: LLM output can run device actions" : "User-initiated only (safe)" });
+  report.push({ check: "AllowBackup", pass: false, detail: "Android build: set allowBackup=false in AndroidManifest to protect prefs" });
+  report.push({ check: "Payment/Delete Deny-list", pass: true, detail: "denyRegex active: " + ZEVIA_SAFETY_CFG.denyRegex });
+  return report;
+}
+var ZEVIA_SAFETY_CFG = { version: 2, systemPrompt: ZEVIA_SYSTEM_PROMPT, safety: { requireConfirm: ["call","sms","a11yTap","saveFile","torch","openApp"] }, denyRegex: "(pay|payment|transfer|delete|uninstall|factory reset|password|otp|cvv|bhejo paisa|send money)" };
+
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function nowTime(){ var d=new Date(); return (d.getHours()+"").padStart(2,"0")+":"+(d.getMinutes()+"").padStart(2,"0"); }
+function addMsg(role, html, isErr){
+  var scroll = $("chatScroll");
+  var row = document.createElement("div");
+  row.className = "msg-row " + (role === "user" ? "user" : "bot");
+  var bubble = document.createElement("div");
+  bubble.className = "bubble" + (isErr ? " err" : "");
+  bubble.innerHTML = html + '<span class="msg-time">' + nowTime() + '</span>';
+  if (role !== "user") {
+    var av = document.createElement("div");
+    av.className = "bot-avatar"; av.textContent = "Z";
+    row.appendChild(av);
+  }
+  row.appendChild(bubble);
+  scroll.appendChild(row);
+  scroll.scrollTop = scroll.scrollHeight;
+  compactHero(true);
+  return bubble;
+}
+function addTyping(){ return addMsg("bot", '<span class="typing-dots"><span></span><span></span><span></span></span>'); }
+function compactHero(on){ $("heroDash").classList.toggle("compact", on); }
+
+/* ---------- Bridge for zevia-skills.js (research/sandbox/fetch/memory engine) ---------- */
+window.ZEVIA_APP = {
+  get state(){ return state; },
+  useWorker: useWorker,
+  workerHeaders: workerHeaders,
+  escapeHtml: escapeHtml,
+  addMsg: addMsg,
+  saveAll: saveAll,
+  todayLabel: todayLabel
+};
+
+/* ---------- theme toggle ---------- */
+$("btnTheme").onclick = function(){
+  var cur = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = cur;
+  $("btnTheme").textContent = cur === "dark" ? "☀" : "☾";
+  try { localStorage.setItem("zevia_theme", cur); } catch(e){}
+};
+
+/* ---------- settings modal ---------- */
+function openSettings(){
+  $("inpKey").value = state.apiKey || "";
+  $("inpModel").value = state.modelName || "openai/gpt-5.2";
+  $("inpWorker").value = state.workerUrl || "";
+  $("inpClientToken").value = state.clientToken || "";
+  $("settingsBackdrop").classList.add("open");
+  $("settingsModal").classList.add("open");
+}
+function closeSettings(){ $("settingsBackdrop").classList.remove("open"); $("settingsModal").classList.remove("open"); }
+$("btnSettings").onclick = openSettings;
+$("settingsBackdrop").onclick = closeSettings;
+$("btnSettingsClose").onclick = closeSettings;
+$("btnSettingsSave").onclick = function(){
+  state.apiKey = $("inpKey").value.trim();
+  state.modelName = $("inpModel").value.trim() || "openai/gpt-5.2";
+  state.workerUrl = $("inpWorker").value.trim();
+  state.clientToken = $("inpClientToken").value.trim();
+  try {
+    localStorage.setItem("zevia_apiKey", state.apiKey);
+    localStorage.setItem("zevia_model", state.modelName);
+    localStorage.setItem("zevia_workerUrl", state.workerUrl);
+    localStorage.setItem("zevia_clientToken", state.clientToken);
+  } catch(e){}
+  closeSettings();
+  addMsg("bot", useWorker() ? "✓ Settings save ho gayin — ab requests Worker ke through ja rahi hain (key safe hai)." : "✓ Settings save ho gayin.");
+};
+
+/* ---------- quick chips ---------- */
+document.querySelectorAll(".act-card").forEach(function(b){
+  b.addEventListener("click", function(){
+    var p = PROMPTS[b.dataset.prompt] || "";
+    var inp = $("chatInput");
+    inp.value = p; inp.focus();
+    inp.selectionStart = inp.selectionEnd = inp.value.length;
+  });
+});
+
+/* ---------- mode pills ---------- */
+$("pillThink").onclick = function(){ state.think = !state.think; $("pillThink").classList.toggle("on", state.think); };
+$("pillSearch").onclick = function(){ state.search = !state.search; $("pillSearch").classList.toggle("on", state.search); };
+$("pillAudit").onclick = async function(){
+  addMsg("user", "🛡 Security Audit");
+  var typing = addTyping();
+  var rows = await runZeviaSecurityCheck();
+  typing.remove();
+  var html = "🛡 <b>Zevia Security Audit</b><br>" + rows.map(function(r){
+    return '<div class="audit-row"><b>' + escapeHtml(r.check) + '</b><span class="' + (r.pass ? "audit-pass" : "audit-fail") + '">' + (r.pass ? "✓" : "⚠") + ' ' + escapeHtml(r.detail) + '</span></div>';
+  }).join("");
+  addMsg("bot", html);
+};
+
+/* ---------- sheet (image/video) ---------- */
+function openSheet(){ $("sheetBackdrop").classList.add("open"); $("sheet").classList.add("open"); }
+function closeSheet(){ $("sheetBackdrop").classList.remove("open"); $("sheet").classList.remove("open"); }
+$("btnPlus").onclick = openSheet;
+$("sheetBackdrop").onclick = closeSheet;
+$("qaClose").onclick = closeSheet;
+$("qaImage").onclick = function(){ state.pendingAction = "image"; $("chatInput").placeholder = "Image ka prompt likho (jaise: neon city at night)..."; closeSheet(); $("chatInput").focus(); };
+$("qaVideo").onclick = function(){ state.pendingAction = "video"; $("chatInput").placeholder = "Video ka prompt likho (jaise: a cat surfing on waves)..."; closeSheet(); $("chatInput").focus(); };
+
+/* ---------- send flow ---------- */
+async function handleSend(){
+  var inp = $("chatInput");
+  var text = inp.value.trim();
+  if (!text) return;
+
+  if (!state.pendingAction && window.ZEVIA_SKILLS && window.ZEVIA_SKILLS.tryRoute(text)) {
+    inp.value = ""; inp.style.height = "auto";
+    return;
+  }
+
+  inp.value = ""; inp.style.height = "auto";
+  addMsg("user", escapeHtml(text));
+
+  if (!state.apiKey && !useWorker()) { addMsg("bot", "⚠ Pehle Settings (⚙) mein apna OpenRouter API key daalo, ya Worker URL set karo.", true); return; }
+
+  var denyRe = new RegExp(ZEVIA_SAFETY_CFG.denyRegex, "i");
+  if (denyRe.test(text) && !state.pendingAction) {
+    addMsg("bot", "⚠ Is request mein ek sensitive action (" + ZEVIA_SAFETY_CFG.denyRegex + ") jaisa lafz hai — is tarah ke device actions hamesha user confirmation ke baghair nahi chalte.", true);
+  }
+
+  var action = state.pendingAction; state.pendingAction = null;
+  $("chatInput").placeholder = "Type your message...";
+  var typing = addTyping();
+  try {
+    if (action === "image") {
+      typing.innerHTML = "🖼 Image ban rahi hai...";
+      var imgs = await zeviaImage(text);
+      typing.remove();
+      addMsg("bot", imgs.length ? ("Ye lo:" + imgs.map(function(u){ return '<img src="' + u + '">'; }).join("")) : "Image nahi ban saki, dobara try karo.");
+    } else if (action === "video") {
+      typing.innerHTML = "🎬 Video ban rahi hai, thori der lagegi...";
+      var job = await zeviaVideo(text);
+      typing.remove();
+      var vurl = job.url || job.video_url || (job.output && job.output.url);
+      addMsg("bot", vurl ? ('<video src="' + vurl + '" controls></video>') : ("Job status: " + escapeHtml(job.status || "unknown")));
+    } else {
+      var r = await zeviaChat(text, { web: state.search, think: state.think });
+      typing.remove();
+      state.history.push({ role: "user", content: text });
+      state.history.push({ role: "assistant", content: r.text });
+      var out = escapeHtml(r.text || "...");
+      if (r.images && r.images.length) out += r.images.map(function(u){ return '<img src="' + u + '">'; }).join("");
+      var botBub = addMsg("bot", out || "...");
+      if (window.ZEVIA_SKILLS) window.ZEVIA_SKILLS.afterBot(r.text || "", botBub);
+    }
+  } catch(e) {
+    typing.remove();
+    addMsg("bot", "✗ " + e.message, true);
+  }
+}
+$("btnSend").onclick = handleSend;
+$("chatInput").addEventListener("keydown", function(e){ if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); handleSend(); } });
+$("chatInput").addEventListener("input", function(){ this.style.height = "auto"; this.style.height = Math.min(110, this.scrollHeight) + "px"; });
+
+/* ---------- mic ---------- */
+(function(){
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var rec = null, listening = false;
+  if (SR) {
+    rec = new SR(); rec.lang = "ur-PK"; rec.interimResults = false;
+    rec.onresult = function(e){ $("chatInput").value = e.results[0][0].transcript; handleSend(); };
+    rec.onend = function(){ listening = false; $("btnMic").classList.remove("rec"); $("listenPill").classList.remove("show"); };
+    rec.onerror = function(){ listening = false; $("btnMic").classList.remove("rec"); $("listenPill").classList.remove("show"); };
+  }
+  $("btnMic").onclick = function(){
+    if (!rec) { addMsg("bot", "Is browser mein voice input support nahi hai.", true); return; }
+    if (listening) { rec.stop(); return; }
+    listening = true; $("btnMic").classList.add("rec"); $("listenPill").classList.add("show");
+    try { rec.start(); } catch(e){}
+  };
+})();
+
+/* ---------- 3D rotating Earth (side orb) ---------- */
+(function(){
+  var cv = $("globeCanvas"); if (!cv) return;
+  var ctx = cv.getContext("2d");
+  var W = cv.width, H = cv.height, R = W * 0.40, cx = W/2, cy = H/2, rot = 0;
+  var dots = [];
+  for (var lat = -80; lat <= 80; lat += 11) {
+    for (var lon = 0; lon < 360; lon += 10) {
+      // crude continent mask so it reads as "Earth" instead of random dots
+      var land = (Math.sin(lat/35 + lon/70) + Math.sin(lon/40 - lat/50) * 0.6) > 0.15;
+      dots.push([lat * Math.PI/180, lon * Math.PI/180, land]);
+    }
+  }
+  function frame(){
+    rot += 0.006;
+    ctx.clearRect(0,0,W,H);
+
+    // ocean base sphere
+    var oceanGrad = ctx.createRadialGradient(cx - R*0.3, cy - R*0.3, 2, cx, cy, R);
+    oceanGrad.addColorStop(0, "#8be3ff");
+    oceanGrad.addColorStop(0.45, "#2563eb");
+    oceanGrad.addColorStop(1, "#0a1636");
+    ctx.fillStyle = oceanGrad;
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI*2); ctx.fill();
+
+    dots.forEach(function(d){
+      var la = d[0], lo = d[1] + rot, land = d[2];
+      var x = Math.cos(la) * Math.sin(lo);
+      var y = Math.sin(la);
+      var z = Math.cos(la) * Math.cos(lo);
+      if (z < -0.08) return;
+      var px = cx + x * R, py = cy - y * R;
+      var depth = Math.max(0.2, (z + 1) / 2);
+      ctx.fillStyle = land ? ("rgba(74,222,128," + depth + ")") : ("rgba(186,230,253," + (depth*0.55) + ")");
+      var size = land ? 2.1 : 1.1;
+      ctx.beginPath(); ctx.arc(px, py, size, 0, Math.PI*2); ctx.fill();
+    });
+
+    // soft cloud swirls
+    ctx.save();
+    ctx.globalAlpha = 0.18;
+    ctx.fillStyle = "#ffffff";
+    for (var k = 0; k < 3; k++) {
+      var cang = rot * (1.4 + k*0.3) + k*2.1;
+      var ccx = cx + Math.cos(cang) * R * 0.5;
+      var ccy = cy + Math.sin(cang*0.6) * R * 0.3;
+      ctx.beginPath(); ctx.ellipse(ccx, ccy, R*0.32, R*0.14, cang, 0, Math.PI*2); ctx.fill();
+    }
+    ctx.restore();
+
+    // rim light + terminator shading
+    ctx.strokeStyle = "rgba(103,232,249,.55)"; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI*2); ctx.stroke();
+    var shade = ctx.createLinearGradient(cx - R, cy, cx + R, cy);
+    shade.addColorStop(0, "rgba(2,6,20,.55)");
+    shade.addColorStop(0.5, "rgba(2,6,20,0)");
+    shade.addColorStop(1, "rgba(2,6,20,.15)");
+    ctx.fillStyle = shade;
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI*2); ctx.fill();
+
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+
+addMsg("bot", "Hello! I'm Zevia. How can I help you today?");
+})();
+</script>
+<script src="zevia-skills.js"></script>
+</body>
+</html>

@@ -634,7 +634,7 @@
     <div class="act-card" data-prompt="prod"><span class="act-icon">✦</span><span>Be Productive</span></div>
   </div>
 
-  <div class="chat-scroll glass-card" id="chatScroll"></div>
+  <div class="chat-scroll" id="chatScroll"></div>
 </main>
 
 <div class="composer-wrap glass-card">
@@ -705,7 +705,7 @@ var state = {
   memory: {},
   busy: false
 };
-var ZEVIA_SYSTEM_PROMPT = "Tum Zevia ho, ek friendly, smart female AI assistant. Hamesha user ki language (Roman Urdu/Hindi/English) mein chota aur madadgar jawab do. Phone tools sirf tab use karo jab user kahe, aur output sirf JSON mein do.";
+var ZEVIA_SYSTEM_PROMPT = "Tum Zevia ho, ek friendly, smart female AI assistant. Hamesha user ki language (Roman Urdu/Hindi/English) mein chota, saaf aur madadgar jawab do — plain, natural text mein. JSON, code block ya curly braces mein jawab mat do jab tak user khud code ya JSON na mange.";
 var PROMPTS = {
   chat: "", idea: "Mujhe kuch naye ideas do iske baare mein: ",
   solve: "Mera ye problem solve karne mein madad karo: ",
