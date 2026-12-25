@@ -1,0 +1,47 @@
+name: Build ZEVIA APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+      
+      - name: Generate Android project
+        run: python3 gen_android.py
+      
+      - name: Build APK
+        run: |
+          cd zevia-android
+          chmod +x gradlew 2>/dev/null || true
+          gradle assembleDebug --no-daemon
+      
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: zevia-apk-v11
+          path: zevia-android/app/build/outputs/apk/debug/*.apk
+      
+      - name: Create Release (optional)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v1
+        with:
+          files: zevia-android/app/build/outputs/apk/debug/*.apk

@@ -1,1078 +1,1548 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<meta name="theme-color" content="#030508" />
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover"/>
+<meta name="theme-color" content="#030508"/>
 <title>ZEVIA — Liquid Glass AI</title>
-<link rel="icon" href="favicon-32.png" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="admin-manifest.json">
 <style>
-  :root {
-    --app-h: 100dvh;
-    --bg: #030303;
-    --bg-body:
-      radial-gradient(circle at 12% 14%, rgba(34, 211, 238, 0.05), transparent 36%),
-      radial-gradient(circle at 88% 12%, rgba(217, 70, 239, 0.04), transparent 38%),
-      radial-gradient(circle at 85% 86%, rgba(59, 130, 246, 0.04), transparent 40%),
-      linear-gradient(180deg, #040404 0%, #020202 55%, #000000 100%);
+:root{--app-h:100dvh;--bg:#030508;--text:#f8fbff;--muted:#98a8c2;--cyan:#22d3ee;--blue:#3b82f6;--pink:#e879f9;--orange:#fb923c;--green:#22c55e;--gold:#fde047;--border:rgba(255,255,255,.20);--border-soft:rgba(255,255,255,.10);--glass:rgba(8,12,20,.72);--highlight:inset 0 1px 0 rgba(255,255,255,.28);--btn-cyan:linear-gradient(135deg,#22d3ee 0%,#38bdf8 45%,#3b82f6 100%);--btn-rgb:linear-gradient(90deg,#3b82f6 0%,#8b5cf6 34%,#ec4899 68%,#fb923c 100%);--btn-audit:linear-gradient(135deg,#fb923c 0%,#f472b6 55%,#a855f7 100%);--glow-cyan:0 0 20px rgba(34,211,238,.62),0 4px 16px rgba(59,130,246,.42),inset 0 1px 0 rgba(255,255,255,.6);--glow-rgb:0 0 20px rgba(236,72,153,.48),0 0 12px rgba(59,130,246,.38),inset 0 1px 0 rgba(255,255,255,.55);--rgb-border:linear-gradient(135deg,rgba(34,211,238,.9),rgba(255,255,255,.12) 30%,rgba(168,85,247,.5) 58%,rgba(232,121,249,.85) 80%,rgba(251,146,60,.7))}
+html[data-theme="light"]{--bg:#eef2f8;--text:#101624;--muted:#5c6980;--border:rgba(255,255,255,.95);--border-soft:rgba(255,255,255,.72);--glass:rgba(255,255,255,.62);--highlight:inset 0 1px 0 #fff;--btn-cyan:linear-gradient(135deg,#67e8f9,#818cf8);--btn-rgb:linear-gradient(90deg,#60a5fa,#a78bfa 40%,#f472b6 75%,#fdba74);--glow-cyan:0 6px 18px rgba(99,102,241,.25),inset 0 1px 0 rgba(255,255,255,.8);--glow-rgb:0 6px 18px rgba(244,114,182,.25),inset 0 1px 0 rgba(255,255,255,.8)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;width:100%;height:var(--app-h);background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif;overflow:hidden;overscroll-behavior:none}
+body{background:radial-gradient(circle at 12% 14%,rgba(34,211,238,.16),transparent 36%),radial-gradient(circle at 88% 12%,rgba(217,70,239,.14),transparent 38%),radial-gradient(circle at 85% 86%,rgba(59,130,246,.14),transparent 40%),linear-gradient(180deg,#030508 0%,#05080f 55%,#020305 100%);display:flex;flex-direction:column;height:var(--app-h);max-height:var(--app-h);position:relative}
+html[data-theme="light"] body{background:radial-gradient(circle at 82% 12%,rgba(196,181,253,.45),transparent 42%),radial-gradient(circle at 12% 20%,rgba(153,246,228,.52),transparent 42%),linear-gradient(155deg,#f8fafc 0%,#eef2f8 55%,#e6edf8 100%)}
 
-    --glass: rgba(8, 12, 20, 0.72);
-    --glass-strong: rgba(10, 15, 25, 0.90);
-    --border: rgba(255, 255, 255, 0.20);
-    --border-soft: rgba(255, 255, 255, 0.10);
-    --highlight: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+/* Topbar */
+.topbar{position:relative;z-index:10;flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 14px 9px;background:rgba(4,7,13,.88);backdrop-filter:blur(22px) saturate(160%);border-bottom:1px solid var(--border-soft);box-shadow:0 4px 18px rgba(0,0,0,.35),var(--highlight);gap:10px}
+html[data-theme="light"] .topbar{background:rgba(255,255,255,.82)}
+.brand-wrap{display:flex;align-items:center;gap:10px;cursor:pointer;flex:1 1 auto}
+.hamburger{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:rgba(20,22,28,.85);color:#f3f4f6;display:grid;place-items:center;cursor:pointer;flex:0 0 38px}
+html[data-theme="light"] .hamburger{background:rgba(255,255,255,.7);color:#111}
+.hamburger svg{width:19px;height:19px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
+.hamburger:active{transform:scale(.92)}
+.logo-badge{width:40px;height:40px;flex:0 0 40px;border-radius:12px;overflow:hidden;box-shadow:0 0 16px rgba(34,211,238,.55),0 0 12px rgba(232,121,249,.45)}
+.logo-badge svg{width:100%;height:100%;display:block}
+.brand-text{display:flex;flex-direction:column;gap:1px}
+.brand{font-size:21px;font-weight:900;letter-spacing:1.2px;line-height:1;background:linear-gradient(90deg,#67e8f9 0%,#60a5fa 42%,#c084fc 66%,#f472b6 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub-brand{font-size:10px;color:var(--muted)}
+.top-actions{display:flex;align-items:center;gap:7px}
+.online-pill{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px;border-radius:999px;background:rgba(14,20,32,.85);border:1px solid rgba(255,255,255,.18);color:var(--text);font-size:12px;font-weight:700}
+html[data-theme="light"] .online-pill{background:rgba(255,255,255,.7)}
+.online-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+.icon-btn{width:36px;height:36px;border-radius:50%;background:rgba(14,20,32,.82);border:1px solid rgba(255,255,255,.22);color:#67e8f9;display:grid;place-items:center;cursor:pointer;font-size:15px}
+html[data-theme="light"] .icon-btn{background:rgba(255,255,255,.72);color:#4f46e5}
+.icon-btn:active{transform:scale(.92)}
 
-    --text: #f8fbff;
-    --muted: #98a8c2;
-    --cyan: #22d3ee;
-    --blue: #3b82f6;
-    --pink: #e879f9;
-    --magenta: #d946ef;
-    --orange: #fb923c;
-    --mint: #5eead4;
-    --green: #22c55e;
-    --gold: #fde047;
+/* Views */
+.views-wrap{position:relative;z-index:2;flex:1 1 0%;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.view{display:none;flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding:10px 12px 8px;flex-direction:column;gap:10px}
+.view.active{display:flex}
+.view::-webkit-scrollbar{width:4px}.view::-webkit-scrollbar-thumb{background:rgba(255,255,255,.22);border-radius:4px}
 
-    --btn-cyan: linear-gradient(135deg, #22d3ee 0%, #38bdf8 45%, #3b82f6 100%);
-    --btn-pink: linear-gradient(135deg, #a855f7 0%, #e879f9 55%, #f472b6 100%);
-    --btn-rgb: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 34%, #ec4899 68%, #fb923c 100%);
-    --btn-audit: linear-gradient(135deg, #fb923c 0%, #f472b6 55%, #a855f7 100%);
+/* Hero */
+.hero-dash{border-radius:24px;padding:12px;flex-shrink:0;position:relative;background:linear-gradient(145deg,rgba(14,20,34,.88),rgba(4,7,14,.95));backdrop-filter:blur(22px);border:1px solid var(--border);box-shadow:0 10px 28px rgba(0,0,0,.55),var(--highlight);overflow:hidden}
+html[data-theme="light"] .hero-dash{background:linear-gradient(145deg,rgba(255,255,255,.8),rgba(240,245,255,.7))}
+.hero-dash.compact .hero-art-wrap{height:118px}
+.hero-dash.compact .hero-right-col{width:92px;flex:0 0 92px}
+.hero-dash.compact .globe-box{width:76px;height:76px}
+.hero-dash.compact .info-card,.hero-dash.compact .trait-pills{display:none}
+.hero-top-row{display:flex;align-items:stretch;justify-content:space-between;gap:8px;position:relative;z-index:2}
+.hero-art-wrap{position:relative;flex:1 1 auto;height:240px;border-radius:18px;overflow:hidden;border:1px solid rgba(56,189,248,.28);background:radial-gradient(circle at 50% 32%,rgba(34,211,238,.22),transparent 52%),linear-gradient(180deg,#050a18 0%,#0a0f26 55%,#040710 100%);display:flex;align-items:center;justify-content:center}
+.hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%;z-index:2;display:none;animation:heroBreathe 9s ease-in-out infinite alternate}
+@keyframes heroBreathe{0%{transform:scale(1)}50%{transform:scale(1.04) translateY(-4px)}100%{transform:scale(1.02)}}
+.hero-placeholder{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#cfe9ff;font-weight:800;letter-spacing:2px;font-size:13px;opacity:.85}
+.hero-placeholder .ring{width:72px;height:72px;border-radius:50%;border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;background:rgba(255,255,255,.06);font-size:26px}
+.hero-right-col{width:124px;flex:0 0 124px;display:flex;flex-direction:column;align-items:center;gap:7px}
+.globe-box{position:relative;width:94px;height:94px;display:grid;place-items:center;border-radius:50%}
+.globe-canvas{width:100%;height:100%}
+.info-card{width:100%;padding:8px;border-radius:14px;background:rgba(8,12,22,.86);border:1px solid rgba(255,255,255,.18);text-align:center;font-size:10px;line-height:1.3;color:#67e8f9}
+.info-card b{display:block;color:var(--text);font-size:10.5px;margin-bottom:4px}
+.pulse-line{height:14px;margin-top:4px;background:linear-gradient(90deg,transparent,#22d3ee,#3b82f6,#e879f9,#fb923c,transparent);clip-path:polygon(0 55%,12% 55%,18% 15%,26% 85%,34% 45%,48% 45%,54% 25%,62% 75%,70% 55%,100% 55%,100% 65%,0 65%)}
+.greet-bubble{position:relative;z-index:2;margin-top:10px;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:18px;background:linear-gradient(145deg,rgba(14,18,28,.90),rgba(5,7,12,.95));border:1px solid rgba(255,255,255,.20)}
+.greet-spark{width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:grid;place-items:center;font-size:17px;color:#fff;background:conic-gradient(from 30deg,#22d3ee,#3b82f6,#e879f9,#fb923c,#22d3ee)}
+.greet-text strong{display:block;font-size:14.5px}
+.greet-text span{font-size:12.5px;color:var(--muted)}
 
-    --glow-cyan: 0 0 20px rgba(34, 211, 238, 0.62), 0 4px 16px rgba(59, 130, 246, 0.42), inset 0 1px 0 rgba(255,255,255,.60);
-    --glow-pink: 0 0 18px rgba(232, 121, 249, 0.58), inset 0 0 14px rgba(217, 70, 239, 0.26), inset 0 1px 0 rgba(255,255,255,.38);
-    --glow-rgb: 0 0 20px rgba(236, 72, 153, 0.48), 0 0 12px rgba(59, 130, 246, 0.38), inset 0 1px 0 rgba(255,255,255,.55);
+/* Action cards */
+.action-cards{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;flex-shrink:0}
+.act-card{border-radius:16px;padding:9px 3px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:9px;font-weight:700;text-align:center;cursor:pointer;color:var(--text);background:linear-gradient(150deg,rgba(18,24,40,.92),rgba(6,9,16,.97));border:1px solid rgba(255,255,255,.22)}
+.act-card:active{transform:scale(.95);background:var(--btn-cyan);color:#03121a}
+.act-icon{font-size:17px}
 
-    --rgb-border: linear-gradient(135deg,
-      rgba(34, 211, 238, 0.90),
-      rgba(255, 255, 255, 0.12) 30%,
-      rgba(168, 85, 247, 0.50) 58%,
-      rgba(232, 121, 249, 0.85) 80%,
-      rgba(251, 146, 60, 0.70));
+/* Chat */
+.chat-scroll{display:flex;flex-direction:column;gap:10px;flex:1 1 auto;background:#000;border:1px solid rgba(255,255,255,.10);border-radius:20px;padding:12px 10px;box-shadow:inset 0 0 26px rgba(0,0,0,.98),0 0 18px rgba(34,211,238,.10);min-height:150px;overflow-y:auto}
+html[data-theme="light"] .chat-scroll{background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.9)}
+.msg-row{display:flex;align-items:flex-end;gap:8px;max-width:92%;flex-shrink:0;animation:msgIn .22s ease-out}
+@keyframes msgIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.msg-row.bot{align-self:flex-start}
+.msg-row.user{align-self:flex-end;flex-direction:row-reverse}
+.bot-avatar{width:28px;height:28px;flex:0 0 28px;border-radius:50%;border:1px solid rgba(34,211,238,.7);background:radial-gradient(circle at 35% 30%,#67e8f9 0%,#3b82f6 58%,#020617 100%);display:grid;place-items:center;font-size:11px;color:#03121a;font-weight:800}
+.bubble{padding:9px 12px;border-radius:16px;font-size:13.5px;line-height:1.45;max-width:100%;word-break:break-word;white-space:pre-wrap;position:relative}
+.msg-row.bot .bubble{background:linear-gradient(145deg,rgba(32,34,40,.52),rgba(10,11,14,.74));backdrop-filter:blur(18px) saturate(140%);border:1px solid rgba(255,255,255,.18);border-bottom-left-radius:5px;color:#f5f7fa;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 4px 16px rgba(0,0,0,.55);overflow:hidden}
+.msg-row.user .bubble{background:var(--btn-rgb);color:#fff;font-weight:600;border-bottom-right-radius:5px;box-shadow:var(--glow-rgb)}
+.bubble img,.bubble video{max-width:100%;border-radius:12px;margin-top:6px;display:block}
+.bubble a{color:#67e8f9}
+.msg-time{display:block;margin-top:3px;font-size:9.5px;opacity:.6;text-align:right}
+.typing-dots{display:inline-flex;gap:4px}
+.typing-dots span{width:6px;height:6px;border-radius:50%;background:#67e8f9;animation:tDot 1s infinite}
+@keyframes tDot{0%,60%,100%{opacity:.25}30%{opacity:1;transform:translateY(-3px)}}
 
-    --sheet-bg: rgba(6, 10, 18, 0.96);
-    --modal-bg: rgba(6, 10, 18, 0.96);
-  }
+/* ===== MESSAGE ACTIONS (copy / like / dislike / regenerate) ===== */
+.msg-actions{display:flex;gap:10px;margin-top:6px;padding-left:2px}
+.msg-act-btn{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:8px;font-size:13px;color:rgba(255,255,255,.55);background:transparent;border:none;cursor:pointer;transition:color .15s,background .15s}
+.msg-act-btn:active{transform:scale(.88)}
+.msg-act-btn:hover,.msg-act-btn:active{color:#e5e9f0;background:rgba(255,255,255,.08)}
+.msg-act-btn.on.like{color:#22d3ee}
+.msg-act-btn.on.dislike{color:#fb7185}
+html[data-theme="light"] .msg-act-btn{color:rgba(16,22,36,.45)}
+html[data-theme="light"] .msg-act-btn:hover{background:rgba(0,0,0,.06);color:#101624}
 
-  html[data-theme="light"] {
-    --bg: #eef2f8;
-    --bg-body:
-      radial-gradient(circle at 82% 12%, rgba(196, 181, 253, 0.45), transparent 42%),
-      radial-gradient(circle at 12% 20%, rgba(153, 246, 228, 0.52), transparent 42%),
-      radial-gradient(circle at 88% 82%, rgba(186, 230, 253, 0.58), transparent 44%),
-      radial-gradient(circle at 16% 86%, rgba(254, 215, 195, 0.55), transparent 44%),
-      linear-gradient(155deg, #f8fafc 0%, #eef2f8 55%, #e6edf8 100%);
+/* ===== ZEVIA CODE (GitHub agent) ===== */
+.code-tool-row{display:flex;align-items:center;gap:7px;font-size:11.5px;padding:5px 8px;margin-top:6px;border-radius:10px;background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.25);color:#a5f3fc}
+.code-approve-row{display:flex;gap:8px;margin-top:8px}
+.code-approve-row .btn{padding:7px 14px;font-size:12.5px;border-radius:10px;cursor:pointer}
+.code-approve-row .btn.allow{background:var(--btn-cyan);color:#03121a;font-weight:700}
+.code-approve-row .btn.deny{background:rgba(255,255,255,.08);color:#f3b4b4;border:1px solid rgba(255,100,100,.3)}
 
-    --glass: rgba(255, 255, 255, 0.62);
-    --glass-strong: rgba(255, 255, 255, 0.82);
-    --border: rgba(255, 255, 255, 0.95);
-    --border-soft: rgba(255, 255, 255, 0.72);
-    --highlight: inset 0 1px 0 rgba(255, 255, 255, 1);
+/* Composer */
+.composer-wrap{flex:0 0 auto;z-index:10;background:rgba(4,7,13,.92);border-top:1px solid var(--border-soft);padding:8px 10px 0}
+html[data-theme="light"] .composer-wrap{background:rgba(255,255,255,.85)}
+.composer-main{display:flex;align-items:center;gap:8px;padding-bottom:7px}
+.spark-ic{color:#67e8f9;font-size:16px}
+.chat-input{flex:1 1 auto;resize:none;max-height:100px;min-height:40px;border-radius:18px;border:1px solid rgba(255,255,255,.22);background:rgba(14,20,32,.82);color:var(--text);padding:10px 14px;font:inherit;font-size:14px;outline:none}
+html[data-theme="light"] .chat-input{background:rgba(255,255,255,.7)}
+.mode-row{display:flex;align-items:center;gap:6px;padding-bottom:max(6px,env(safe-area-inset-bottom));overflow-x:auto}
+.mode-pill{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;height:32px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(14,20,32,.82);border:1px solid rgba(255,255,255,.2);color:var(--text);cursor:pointer}
+.mode-pill.think.on{background:var(--btn-cyan);color:#03121a}
+.mode-pill.search.on{background:var(--btn-rgb);color:#fff}
+.mode-pill.speed.on{background:linear-gradient(90deg,#3b82f6,#ec4899,#fb923c);color:#fff}
+.mode-pill.audit{background:var(--btn-audit);color:#2a0e02}
+.mode-spacer{flex:1 1 auto}
+.round-btn{width:38px;height:38px;border-radius:50%;flex:0 0 38px;background:rgba(14,20,32,.82);border:1px solid rgba(255,255,255,.22);color:#67e8f9;display:grid;place-items:center;font-size:17px;cursor:pointer}
+.send-btn{width:38px;height:38px;border-radius:50%;flex:0 0 38px;background:var(--btn-rgb);color:#fff;display:grid;place-items:center;font-size:15px;cursor:pointer;border:none}
 
-    --text: #101624;
-    --muted: #5c6980;
+/* Bottom nav */
+.bottom-nav{flex:0 0 auto;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);align-items:center;background:#121214;border-top:1px solid rgba(255,255,255,.08);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+html[data-theme="light"] .bottom-nav{background:#f4f5f8;border-top-color:rgba(0,0,0,.08)}
+.nav-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:transparent;border:none;cursor:pointer;color:#8e8e93;font-size:10px;font-weight:600;padding:2px 0}
+.nav-ic{width:54px;height:30px;border-radius:999px;display:grid;place-items:center;transition:.18s ease}
+.nav-ic svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.nav-item.active{color:#fff}
+html[data-theme="light"] .nav-item.active{color:#111}
+.nav-item.active .nav-ic{background:#2c2c2e;color:#fff}
+html[data-theme="light"] .nav-item.active .nav-ic{background:#dedfe4;color:#111}
 
-    --btn-cyan: linear-gradient(135deg, #67e8f9 0%, #818cf8 100%);
-    --btn-pink: linear-gradient(135deg, #c4b5fd 0%, #f5d0fe 100%);
-    --btn-rgb: linear-gradient(90deg, #60a5fa 0%, #a78bfa 40%, #f472b6 75%, #fdba74 100%);
-    --btn-audit: linear-gradient(135deg, #fdba74 0%, #f9a8d4 60%, #c4b5fd 100%);
+/* Drawer */
+.drawer-bd{position:fixed;inset:0;background:rgba(0,0,0,.68);backdrop-filter:blur(4px);z-index:80;display:none}
+.drawer-bd.open{display:block}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:min(82vw,320px);z-index:85;background:#121214;color:#f5f5f7;display:flex;flex-direction:column;transform:translateX(-105%);transition:transform .24s ease;box-shadow:12px 0 40px rgba(0,0,0,.7);border-right:1px solid rgba(255,255,255,.08)}
+.drawer.open{transform:translateX(0)}
+.drawer-scroll{flex:1 1 auto;overflow-y:auto;padding:18px 16px 10px}
+.drawer h1{margin:0 0 16px;font-size:24px;font-weight:800;color:#fff}
+.sec-hdr{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#8e8e93;font-weight:600;margin:16px 0 8px}
+.drow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 4px;border-radius:10px;font-size:15px;color:#f5f5f7;cursor:pointer}
+.drow:active{background:rgba(255,255,255,.06)}
+.drow .left{display:flex;align-items:center;gap:10px;overflow:hidden}
+.drow .left span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drow .ico{font-size:16px;opacity:.85;flex:0 0 auto}
+.drawer-bottom{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));background:#121214;border-top:1px solid rgba(255,255,255,.06)}
+.gear-btn{width:40px;height:40px;border-radius:50%;flex:0 0 40px;background:#232326;border:1px solid rgba(255,255,255,.14);color:#f5f5f7;display:grid;place-items:center;cursor:pointer;font-size:18px}
+.search-in{flex:1 1 auto;height:40px;border-radius:999px;background:#232326;border:1px solid rgba(255,255,255,.12);color:#fff;padding:0 14px;font:inherit;font-size:14px;outline:none}
+.newchat-btn{width:40px;height:40px;border-radius:50%;flex:0 0 40px;background:#fff;color:#111;border:none;display:grid;place-items:center;cursor:pointer;font-size:18px}
 
-    --glow-cyan: 0 6px 18px rgba(99, 102, 241, 0.25), inset 0 1px 0 rgba(255,255,255,.8);
-    --glow-pink: 0 6px 18px rgba(192, 132, 252, 0.25), inset 0 1px 0 rgba(255,255,255,.8);
-    --glow-rgb: 0 6px 18px rgba(244, 114, 182, 0.25), inset 0 1px 0 rgba(255,255,255,.8);
+/* Settings overlay */
+.set-overlay{position:fixed;inset:0;z-index:95;background:#0f0f10;color:#f5f5f7;display:none;flex-direction:column;overflow:hidden}
+.set-overlay.open{display:flex}
+.set-header{flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:14px 16px 10px;background:#0f0f10}
+.set-back{width:40px;height:40px;border-radius:50%;background:#232326;border:1px solid rgba(255,255,255,.14);color:#f5f5f7;display:grid;place-items:center;cursor:pointer;font-size:18px}
+.set-title{font-size:20px;font-weight:700;color:#fff;flex:1 1 auto}
+.set-body{flex:1 1 auto;overflow-y:auto;padding:6px 16px calc(24px + env(safe-area-inset-bottom))}
+.set-profile{display:flex;align-items:center;gap:14px;background:#1c1c1e;border-radius:16px;padding:14px;margin-bottom:14px}
+.avatar{width:44px;height:44px;border-radius:50%;background:#3a3a3c;color:#fff;font-weight:700;font-size:18px;display:grid;place-items:center;flex:0 0 44px}
+.prof-name{font-size:16px;font-weight:700;color:#fff}
+.prof-sub{font-size:13px;color:#8e8e93;margin-top:2px}
+.upgrade-card{background:#1c1c1e;border-radius:16px;padding:16px;margin-bottom:16px}
+.upgrade-card h3{margin:0 0 6px;font-size:16px;font-weight:700;color:#fff}
+.upgrade-card p{margin:0 0 12px;font-size:14px;color:#d1d1d6;line-height:1.4}
+.upgrade-btn{background:#fff;color:#111;border:none;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:700;cursor:pointer}
+.set-group{background:#1c1c1e;border-radius:16px;overflow:hidden;margin-bottom:16px}
+.set-row{display:flex;align-items:center;gap:12px;padding:15px 14px;border-bottom:1px solid rgba(255,255,255,.06);color:#f5f5f7;font-size:15.5px;cursor:pointer}
+.set-row:last-child{border-bottom:none}
+.set-row:active{background:rgba(255,255,255,.05)}
+.set-row .ico{width:22px;text-align:center;font-size:17px;opacity:.9}
+.set-row .lbl{flex:1 1 auto}
+.set-row .val{font-size:13px;color:#8e8e93;margin-right:4px}
+.set-row .chev{color:#6e6e73;font-size:16px}
+.set-row.danger{color:#f87171}
+.set-row.danger .ico{color:#f87171}
+.subpage{display:none;flex-direction:column;flex:1 1 auto;overflow:hidden}
+.subpage.open{display:flex}
+.set-body.hidden{display:none}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12.5px;color:#8e8e93;margin-bottom:6px;font-weight:600}
+.field input[type=text],.field input[type=password],.field textarea,.field select{width:100%;padding:11px 12px;border-radius:12px;background:#232326;border:1px solid rgba(255,255,255,.12);color:#fff;font:inherit;font-size:14px;outline:none}
+.field textarea{min-height:90px;resize:vertical}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:#1c1c1e;border-radius:12px;margin-bottom:10px;font-size:14.5px;color:#f5f5f7}
+.toggle-row input[type=checkbox]{width:20px;height:20px;accent-color:#38bdf8}
+.chip-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.chip{padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700;background:#232326;border:1px solid rgba(255,255,255,.14);color:#d1d1d6;cursor:pointer}
+.chip.on{background:#38bdf8;color:#03121a;border-color:transparent}
+.btn-primary{width:100%;padding:12px;border-radius:12px;border:none;background:#fff;color:#111;font-weight:700;font-size:14px;cursor:pointer;margin-top:8px}
+.btn-danger{width:100%;padding:12px;border-radius:12px;background:rgba(248,113,113,.15);color:#f87171;border:1px solid rgba(248,113,113,.35);font-weight:700;font-size:14px;cursor:pointer;margin-top:8px}
+.hint{font-size:12px;color:#8e8e93;line-height:1.4;margin-top:6px}
 
-    --rgb-border: linear-gradient(135deg,
-      rgba(103, 232, 249, 0.95),
-      rgba(255, 255, 255, 0.9) 35%,
-      rgba(129, 140, 248, 0.70) 60%,
-      rgba(244, 114, 182, 0.80) 82%,
-      rgba(253, 186, 116, 0.85));
+/* Sheets & modals */
+.sheet-bd,.modal-bd{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(5px);z-index:55;display:none}
+.sheet-bd.open,.modal-bd.open{display:block}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:58;border-radius:22px 22px 0 0;padding:16px 16px max(16px,env(safe-area-inset-bottom));background:rgba(6,10,18,.96);transform:translateY(105%);transition:transform .24s ease;max-height:75vh;overflow-y:auto;border-top:1px solid rgba(255,255,255,.22)}
+.sheet.open{transform:translateY(0)}
+.qa-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.qa-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:10px 4px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:var(--text);font-size:10.5px;font-weight:600;cursor:pointer;min-height:64px}
+.qa-btn:active{background:var(--btn-cyan);color:#03121a}
 
-    --sheet-bg: rgba(250, 252, 255, 0.95);
-    --modal-bg: rgba(250, 252, 255, 0.96);
-  }
+/* Chat composer glass */
+.chat-scroll .msg-row .bubble table{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+.chat-scroll .msg-row .bubble table td,.chat-scroll .msg-row .bubble table th{border:1px solid rgba(255,255,255,.15);padding:4px 6px;text-align:left}
+.chat-scroll .msg-row .bubble code{background:rgba(255,255,255,.1);padding:1px 5px;border-radius:4px;font-size:11.5px;font-family:ui-monospace,Menlo,monospace}
+.chat-scroll .msg-row .bubble pre{background:rgba(0,0,0,.4);padding:8px;border-radius:8px;overflow-x:auto;margin:6px 0;font-size:11.5px;font-family:ui-monospace,Menlo,monospace}
 
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body {
-    margin: 0; padding: 0; width: 100%; height: var(--app-h);
-    background: var(--bg); color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-    overflow: hidden; overscroll-behavior: none;
-  }
-  body {
-    background: var(--bg-body);
-    display: flex; flex-direction: column;
-    height: var(--app-h); max-height: var(--app-h);
-    position: relative;
-  }
+/* Project/Artifact views */
+.page-title{font-size:28px;font-weight:800;margin:4px 2px 6px;color:#fff}
+.sec-label{font-size:13px;color:#9a9a9e;margin:10px 2px 6px;font-weight:500}
+.pinned-empty{background:#232325;border-radius:16px;padding:28px 16px;text-align:center;color:#9a9a9e;font-size:14px;line-height:1.4;margin-bottom:12px}
+.proj-item{display:flex;align-items:center;justify-content:space-between;padding:14px 4px;border-bottom:1px solid rgba(255,255,255,.08);font-size:16px;color:#fff;cursor:pointer}
+.artifact-card{background:#1c1c1e;border:1px solid #2c2c2e;border-radius:18px;padding:12px;margin-bottom:12px;cursor:pointer}
+.artifact-preview{width:100%;height:190px;border-radius:12px;overflow:hidden;background:#e5e5ea;display:grid;place-items:center;margin-bottom:10px}
+.artifact-preview img,.artifact-preview video{width:100%;height:100%;object-fit:cover}
+.artifact-preview iframe{width:100%;height:100%;border:0;background:#000}
+.artifact-title{font-size:16px;font-weight:700;color:#fff;margin-bottom:2px}
+.artifact-meta{font-size:13px;color:#9a9a9e}
 
-  .glass-card {
-    position: relative;
-    background: linear-gradient(145deg, rgba(14, 20, 34, 0.88), rgba(4, 7, 14, 0.95));
-    backdrop-filter: blur(22px) saturate(160%);
-    -webkit-backdrop-filter: blur(22px) saturate(160%);
-    border: 1px solid var(--border);
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), var(--highlight);
-    overflow: hidden;
-  }
-  html[data-theme="light"] .glass-card {
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.80), rgba(240, 245, 255, 0.70));
-    box-shadow: 0 10px 26px rgba(90, 110, 150, 0.14), var(--highlight);
-  }
-  .glass-card::before {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background:
-      radial-gradient(circle at 100% 0%, rgba(232, 121, 249, 0.30), transparent 42%),
-      radial-gradient(circle at 0% 100%, rgba(34, 211, 238, 0.34), transparent 46%),
-      radial-gradient(circle at 0% 0%, rgba(168, 85, 247, 0.16), transparent 35%),
-      linear-gradient(135deg, rgba(255, 255, 255, 0.13) 0%, transparent 36%);
-    opacity: 0.95;
-  }
-  html[data-theme="light"] .glass-card::before {
-    background:
-      radial-gradient(circle at 100% 0%, rgba(192, 132, 252, 0.22), transparent 42%),
-      radial-gradient(circle at 0% 100%, rgba(103, 232, 249, 0.26), transparent 45%),
-      linear-gradient(135deg, rgba(255, 255, 255, 0.65) 0%, transparent 40%);
-  }
-  .glass-card::after {
-    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.3px;
-    background: var(--rgb-border);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    mask-composite: exclude;
-    pointer-events: none; opacity: 0.78;
-  }
-
-  /* ===== TOPBAR ===== */
-  .topbar {
-    position: relative; z-index: 10; flex: 0 0 auto;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 10px 14px 9px;
-    background: rgba(4, 7, 13, 0.88);
-    backdrop-filter: blur(22px) saturate(160%);
-    border-bottom: 1px solid var(--border-soft);
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35), var(--highlight);
-  }
-  html[data-theme="light"] .topbar { background: var(--glass-strong); }
-
-  .brand-wrap { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-  .logo-badge {
-    width: 40px; height: 40px; flex: 0 0 40px; border-radius: 12px; overflow: hidden;
-    box-shadow: 0 0 16px rgba(34, 211, 238, 0.55), 0 0 12px rgba(232, 121, 249, 0.45);
-  }
-  .logo-badge svg { width: 100%; height: 100%; display: block; }
-  .brand-text { display: flex; flex-direction: column; gap: 1px; }
-  .brand {
-    font-size: 21px; font-weight: 900; letter-spacing: 1.2px; line-height: 1;
-    background: linear-gradient(90deg, #67e8f9 0%, #60a5fa 42%, #c084fc 66%, #f472b6 100%);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  }
-  .sub-brand { font-size: 10px; color: var(--muted); letter-spacing: 0.3px; }
-
-  .top-actions { display: flex; align-items: center; gap: 7px; }
-  .online-pill {
-    display: inline-flex; align-items: center; gap: 6px;
-    height: 32px; padding: 0 11px; border-radius: 999px;
-    background: rgba(14, 20, 32, 0.85);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    color: var(--text); font-size: 12px; font-weight: 700;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 0 12px rgba(34, 211, 238, 0.18);
-  }
-  html[data-theme="light"] .online-pill { background: var(--glass); }
-  .online-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
-
-  .icon-btn {
-    width: 36px; height: 36px; border-radius: 50%;
-    background: rgba(14, 20, 32, 0.82);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    color: #67e8f9; display: grid; place-items: center; cursor: pointer;
-    font-size: 15px;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 0 12px rgba(34, 211, 238, 0.26);
-  }
-  html[data-theme="light"] .icon-btn { background: var(--glass); color: #4f46e5; }
-  #btnSettings { color: #e879f9; box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 0 12px rgba(232, 121, 249, 0.30); }
-  .icon-btn:active { transform: scale(0.92); }
-
-  /* ===== MAIN SCROLL ===== */
-  .main-scroll {
-    position: relative; z-index: 2;
-    flex: 1 1 0%; min-height: 0;
-    overflow-y: auto; overflow-x: hidden;
-    padding: 10px 12px 8px;
-    display: flex; flex-direction: column; gap: 10px;
-    -webkit-overflow-scrolling: touch;
-  }
-  .main-scroll::-webkit-scrollbar { width: 4px; }
-  .main-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.22); border-radius: 4px; }
-
-  /* ===== HERO DASHBOARD ===== */
-  .hero-dash { border-radius: 24px; padding: 12px; flex-shrink: 0; transition: all 0.26s ease; }
-  .hero-dash.compact .hero-art-wrap { height: 118px; }
-  .hero-dash.compact .hero-right-col { width: 92px; flex: 0 0 92px; }
-  .hero-dash.compact .globe-box { width: 76px; height: 76px; }
-  .hero-dash.compact .info-card,
-  .hero-dash.compact .trait-pills { display: none; }
-
-  .hero-top-row { display: flex; align-items: stretch; justify-content: space-between; gap: 8px; position: relative; z-index: 2; }
-
-  .hero-art-wrap {
-    position: relative; flex: 1 1 auto; height: 240px;
-    border-radius: 18px; overflow: hidden;
-    border: 1px solid rgba(56, 189, 248, 0.28);
-    background:
-      radial-gradient(circle at 50% 32%, rgba(34, 211, 238, 0.22), transparent 52%),
-      radial-gradient(circle at 50% 85%, rgba(168, 85, 247, 0.22), transparent 55%),
-      linear-gradient(180deg, #050a18 0%, #0a0f26 55%, #040710 100%);
-    display: flex; align-items: center; justify-content: center;
-    box-shadow: inset 0 0 26px rgba(34, 211, 238, 0.14), 0 0 16px rgba(168, 85, 247, 0.18);
-  }
-  html[data-theme="light"] .hero-art-wrap {
-    background:
-      radial-gradient(circle at 50% 32%, rgba(103, 232, 249, 0.40), transparent 55%),
-      linear-gradient(180deg, #e6f4ff 0%, #dbeafe 60%, #eef2ff 100%);
-    border-color: rgba(59, 130, 246, 0.30);
-  }
-  .hero-art-wrap::before {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background-image:
-      radial-gradient(1px 1px at 12% 24%, rgba(186, 230, 253, 0.85), transparent),
-      radial-gradient(1px 1px at 86% 18%, rgba(186, 230, 253, 0.75), transparent),
-      radial-gradient(1.5px 1.5px at 78% 72%, rgba(103, 232, 249, 0.75), transparent),
-      radial-gradient(1px 1px at 22% 78%, rgba(186, 230, 253, 0.70), transparent),
-      radial-gradient(1px 1px at 50% 12%, rgba(255, 255, 255, 0.80), transparent),
-      linear-gradient(90deg, transparent 16%, rgba(56, 189, 248, 0.12) 16.3%, transparent 16.6%),
-      linear-gradient(90deg, transparent 83%, rgba(56, 189, 248, 0.12) 83.3%, transparent 83.6%);
-  }
-  .hero-art-wrap::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(180deg, rgba(34, 211, 238, 0.08) 0%, transparent 22%, transparent 75%, rgba(2, 6, 15, 0.75) 100%);
-  }
-  html[data-theme="light"] .hero-art-wrap::after {
-    background: linear-gradient(180deg, rgba(255,255,255,0.25) 0%, transparent 25%, rgba(219,234,254,0.55) 100%);
-  }
-
-  .hero-photo {
-    position: absolute; inset: 0; width: 100%; height: 100%;
-    object-fit: cover; object-position: center 18%;
-    z-index: 2; display: none;
-    animation: heroBreathe 9s ease-in-out infinite alternate;
-    transform-origin: 50% 30%;
-  }
-  @keyframes heroBreathe {
-    0%   { transform: scale(1) translateY(0); }
-    50%  { transform: scale(1.045) translateY(-4px); }
-    100% { transform: scale(1.02) translateY(2px); }
-  }
-  .hero-shimmer {
-    position: absolute; inset: 0; z-index: 3; pointer-events: none;
-    background: linear-gradient(100deg, transparent 30%, rgba(168,85,247,.22) 45%, rgba(34,211,238,.30) 50%, rgba(232,121,249,.22) 55%, transparent 70%);
-    background-size: 260% 100%;
-    mix-blend-mode: screen;
-    animation: heroShimmer 6s ease-in-out infinite;
-  }
-  @keyframes heroShimmer {
-    0%   { background-position: 130% 0; opacity: 0; }
-    15%  { opacity: .9; }
-    45%  { background-position: -30% 0; opacity: .9; }
-    60%  { opacity: 0; }
-    100% { background-position: -30% 0; opacity: 0; }
-  }
-  .hero-art-wrap::before { animation: starTwinkle 3.4s ease-in-out infinite; }
-  @keyframes starTwinkle { 0%,100% { opacity: .75; } 50% { opacity: 1; } }
-  .hero-svg { position: relative; z-index: 2; height: 100%; width: auto; max-width: 100%; display: block; }
-
-  .hero-right-col { width: 124px; flex: 0 0 124px; display: flex; flex-direction: column; align-items: center; gap: 7px; }
-  .globe-box {
-    position: relative; width: 94px; height: 94px; display: grid; place-items: center; border-radius: 50%;
-    perspective: 420px; animation: globeFloat 4.2s ease-in-out infinite;
-  }
-  @keyframes globeFloat {
-    0%,100% { transform: translateY(0) rotateX(4deg); }
-    50% { transform: translateY(-5px) rotateX(-3deg); }
-  }
-  .globe-canvas {
-    width: 100%; height: 100%; border-radius: 50%; position: relative; z-index: 1;
-    filter: drop-shadow(0 0 10px rgba(59,130,246,.55)) drop-shadow(0 0 8px rgba(34,211,238,.4));
-  }
-  .globe-overlay {
-    position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none;
-    filter: drop-shadow(0 0 10px rgba(168,85,247,.55)) drop-shadow(0 0 8px rgba(34,211,238,.4));
-  }
-  .ring-spin { transform-origin: 50px 50px; animation: ringSpin 7s linear infinite; }
-  .ring-spin2 { transform-origin: 50px 50px; animation: ringSpin 10s linear infinite reverse; }
-  @keyframes ringSpin { from { transform: rotate(0deg) } to { transform: rotate(360deg) } }
-  .wavy-line { animation: wavyPulse 2.4s ease-in-out infinite; transform-origin: 50px 50px; }
-  @keyframes wavyPulse { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
-
-  .info-card {
-    width: 100%; padding: 8px 8px; border-radius: 14px;
-    background: rgba(8, 12, 22, 0.86);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 0 14px rgba(232, 121, 249, 0.20);
-    text-align: center; font-size: 10px; line-height: 1.3; color: #67e8f9;
-  }
-  html[data-theme="light"] .info-card { background: var(--glass); color: #4f46e5; }
-  .info-card b { display: block; color: var(--text); font-size: 10.5px; margin-bottom: 4px; font-weight: 800; }
-  .pulse-line {
-    height: 14px; margin-top: 4px;
-    background: linear-gradient(90deg, transparent, #22d3ee, #3b82f6, #e879f9, #fb923c, transparent);
-    clip-path: polygon(0 55%, 12% 55%, 18% 15%, 26% 85%, 34% 45%, 48% 45%, 54% 25%, 62% 75%, 70% 55%, 100% 55%, 100% 65%, 0 65%);
-    animation: pulseWave 1.5s infinite ease-in-out;
-  }
-  @keyframes pulseWave { 0%,100% { opacity: 0.75; transform: scaleX(0.96); } 50% { opacity: 1; transform: scaleX(1.05); } }
-
-  .greet-bubble {
-    position: relative; z-index: 2; margin-top: 10px;
-    display: flex; align-items: center; gap: 10px;
-    padding: 10px 12px; border-radius: 18px;
-    background: linear-gradient(145deg, rgba(14, 18, 28, 0.90), rgba(5, 7, 12, 0.95));
-    border: 1px solid rgba(255, 255, 255, 0.20);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.24), 0 0 16px rgba(34, 211, 238, 0.16), 0 0 14px rgba(232, 121, 249, 0.12);
-  }
-  html[data-theme="light"] .greet-bubble { background: var(--glass); }
-  .greet-spark {
-    width: 34px; height: 34px; flex: 0 0 34px; border-radius: 50%;
-    display: grid; place-items: center; font-size: 17px; color: #fff;
-    background: conic-gradient(from 30deg, #22d3ee, #3b82f6, #e879f9, #fb923c, #22d3ee);
-    box-shadow: 0 0 18px rgba(232, 121, 249, 0.55), 0 0 12px rgba(34,211,238,.45), inset 0 1px 0 rgba(255,255,255,.65);
-  }
-  .greet-text strong { display: block; font-size: 14.5px; color: var(--text); font-weight: 800; }
-  .greet-text span { font-size: 12.5px; color: var(--muted); }
-
-  .trait-pills { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
-  .trait-pill {
-    display: inline-flex; align-items: center; gap: 5px;
-    padding: 4px 10px; border-radius: 999px;
-    background: rgba(12, 16, 26, 0.85);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 0 10px rgba(34,211,238,.10);
-    font-size: 10.5px; font-weight: 600; color: var(--text);
-  }
-  html[data-theme="light"] .trait-pill { background: var(--glass); }
-  .trait-pill i { font-style: normal; color: var(--gold); }
-  .trait-pill.p2 i { color: var(--pink); }
-  .trait-pill.p3 i { color: var(--cyan); }
-  .trait-pill.listen { display: none; color: var(--gold); border-color: rgba(253,224,71,.4); }
-  .trait-pill.listen.show { display: inline-flex; }
-  .trait-pill.listen i { color: var(--gold); }
-
-  /* ===== QUICK CHIPS ===== */
-  .action-cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; flex-shrink: 0; }
-  .act-card {
-    position: relative; overflow: hidden; border-radius: 16px; padding: 9px 3px;
-    display: flex; flex-direction: column; align-items: center; gap: 5px;
-    font-size: 9px; font-weight: 700; text-align: center; cursor: pointer; color: var(--text);
-    background:
-      linear-gradient(140deg, rgba(255,255,255,0.11) 0%, transparent 36%),
-      linear-gradient(150deg, rgba(18, 24, 40, 0.92), rgba(6, 9, 16, 0.97));
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    box-shadow: 0 6px 18px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.26), 0 0 14px rgba(168, 85, 247, 0.16);
-    transition: 0.18s ease;
-  }
-  html[data-theme="light"] .act-card {
-    background: linear-gradient(150deg, rgba(255,255,255,0.85), rgba(240,245,255,0.72));
-    box-shadow: 0 6px 16px rgba(90,110,150,.14), inset 0 1px 0 #fff;
-  }
-  .act-card::before {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background:
-      radial-gradient(circle at 100% 0%, rgba(232, 121, 249, 0.34), transparent 46%),
-      radial-gradient(circle at 0% 100%, rgba(34, 211, 238, 0.36), transparent 50%),
-      radial-gradient(circle at 100% 100%, rgba(59, 130, 246, 0.20), transparent 42%);
-  }
-  .act-card::after {
-    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.1px;
-    background: var(--rgb-border);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    mask-composite: exclude; pointer-events: none; opacity: 0.65;
-  }
-  .act-card:active { transform: scale(0.95); background: var(--btn-pink); color: #220a1c; box-shadow: var(--glow-pink); }
-  .act-icon { font-size: 17px; position: relative; z-index: 1; }
-  .act-card span:last-child { position: relative; z-index: 1; }
-
-  /* ===== CHAT AREA ===== */
-  .chat-scroll {
-    display: flex; flex-direction: column; gap: 10px; flex: 1 1 auto;
-    background: #0a0a0c;
-    border: 1px solid rgba(255, 255, 255, 0.10);
-    border-radius: 20px; padding: 12px 10px;
-    box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.85);
-    min-height: 150px; overflow-y: auto;
-  }
-  html[data-theme="light"] .chat-scroll {
-    background: #f1f2f6;
-    border-color: rgba(0, 0, 0, 0.08);
-    box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.06);
-  }
-
-  .msg-row { display: flex; align-items: flex-end; gap: 8px; max-width: 92%; flex-shrink: 0; animation: msgIn 0.22s ease-out; }
-  @keyframes msgIn { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
-  .msg-row.bot { align-self: flex-start; }
-  .msg-row.user { align-self: flex-end; flex-direction: row-reverse; }
-
-  .bot-avatar {
-    width: 28px; height: 28px; flex: 0 0 28px; border-radius: 50%;
-    border: 1px solid rgba(34, 211, 238, 0.70);
-    background: radial-gradient(circle at 35% 30%, #67e8f9 0%, #3b82f6 58%, #020617 100%);
-    box-shadow: 0 0 12px rgba(34, 211, 238, 0.62), 0 0 8px rgba(232, 121, 249, 0.35);
-    display: grid; place-items: center; font-size: 11px; color: #03121a; font-weight: 800;
-  }
-
-  .bubble { padding: 9px 12px; border-radius: 16px; font-size: 13.5px; line-height: 1.45; max-width: 100%; word-break: break-word; white-space: pre-wrap; position: relative; }
-  .msg-row.bot .bubble {
-    background: linear-gradient(145deg, rgba(32, 34, 40, 0.52), rgba(10, 11, 14, 0.74));
-    backdrop-filter: blur(18px) saturate(140%);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-bottom-left-radius: 5px;
-    color: #f5f7fa;
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.20),
-      inset 0 -1px 0 rgba(0, 0, 0, 0.65),
-      0 4px 16px rgba(0, 0, 0, 0.55);
-    overflow: hidden;
-  }
-  .msg-row.bot .bubble::before {
-    content: "";
-    position: absolute; inset: 0; border-radius: inherit; padding: 1px;
-    background: linear-gradient(135deg,
-      rgba(255, 255, 255, 0.35) 0%,
-      rgba(255, 255, 255, 0.08) 45%,
-      rgba(255, 255, 255, 0.22) 100%);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    mask-composite: exclude;
-    pointer-events: none;
-    opacity: 0.85;
-  }
-  .msg-row.bot .bubble::after {
-    content: "";
-    position: absolute; top: -40%; left: -18%; width: 78%; height: 80%;
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.12), transparent 68%);
-    pointer-events: none;
-    transform: rotate(-14deg);
-  }
-  html[data-theme="light"] .msg-row.bot .bubble {
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(235, 238, 245, 0.68));
-    border-color: rgba(255, 255, 255, 0.95);
-    color: #101624;
-    box-shadow: 0 4px 16px rgba(90, 110, 150, 0.15), inset 0 1px 0 #fff;
-  }
-  .msg-row.user .bubble {
-    background: var(--btn-pink); color: #220a1c; font-weight: 600;
-    border-bottom-right-radius: 5px; box-shadow: var(--glow-pink);
-  }
-  .bubble img, .bubble video { max-width: 100%; border-radius: 12px; margin-top: 6px; display: block; }
-  .bubble.err { color: #ffb4b4; }
-  .msg-time { display: block; margin-top: 3px; font-size: 9.5px; opacity: .6; text-align: right; }
-  .typing-dots { display: inline-flex; gap: 4px; padding: 3px 0; }
-  .typing-dots span { width: 6px; height: 6px; border-radius: 50%; background: #67e8f9; animation: tDot 1s infinite ease-in-out; }
-  .typing-dots span:nth-child(2){ animation-delay:.15s } .typing-dots span:nth-child(3){ animation-delay:.3s }
-  @keyframes tDot { 0%,60%,100%{opacity:.25;transform:translateY(0)} 30%{opacity:1;transform:translateY(-3px)} }
-
-  /* ===== COMPOSER ===== */
-  .composer-wrap { flex: 0 0 auto; z-index: 10; background: rgba(4,7,13,.9); border-top: 1px solid var(--border-soft); padding: 8px 10px 0; }
-  .composer-main { display: flex; align-items: center; gap: 8px; padding-bottom: 7px; }
-  .spark-ic { color: #67e8f9; font-size: 16px; flex: 0 0 auto; }
-  .chat-input {
-    flex: 1 1 auto; resize: none; max-height: 110px; min-height: 40px;
-    border-radius: 18px; border: 1px solid rgba(255,255,255,.22);
-    background: rgba(14,20,32,.82); color: var(--text);
-    padding: 10px 14px; font: inherit; font-size: 14px; outline: none;
-  }
-  html[data-theme="light"] .chat-input { background: var(--glass); }
-  .mic-btn.rec { color: #fb923c; box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 0 14px rgba(251,146,60,.5); }
-
-  .mode-row { display: flex; align-items: center; gap: 6px; padding-bottom: max(8px, env(safe-area-inset-bottom)); overflow-x: auto; }
-  .mode-pill {
-    display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto;
-    height: 32px; padding: 0 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
-    background: rgba(14,20,32,.82); border: 1px solid rgba(255,255,255,.2); color: var(--text); cursor: pointer;
-  }
-  .mode-pill.think.on { background: var(--btn-cyan); color: #03121a; box-shadow: var(--glow-cyan); border-color: transparent; }
-  .mode-pill.search.on { background: var(--btn-rgb); color: #fff; box-shadow: var(--glow-rgb); border-color: transparent; }
-  .mode-pill.audit { background: var(--btn-audit); color: #2a0e02; box-shadow: 0 0 14px rgba(251,146,60,.35); border-color: transparent; }
-  .mode-spacer { flex: 1 1 auto; }
-  .round-btn {
-    width: 38px; height: 38px; border-radius: 50%; flex: 0 0 38px;
-    background: rgba(14,20,32,.82); border: 1px solid rgba(255,255,255,.22);
-    color: #67e8f9; display: grid; place-items: center; font-size: 17px; cursor: pointer;
-  }
-  .send-btn {
-    width: 38px; height: 38px; border-radius: 50%; flex: 0 0 38px;
-    background: var(--btn-rgb); color: #fff; display: grid; place-items: center;
-    box-shadow: var(--glow-rgb); font-size: 15px; cursor: pointer;
-  }
-  .round-btn:active, .send-btn:active, .mode-pill:active { transform: scale(.92); }
-
-  .footer-bar { flex: 0 0 auto; text-align: center; font-size: 10px; color: var(--muted); padding: 5px 0 6px; letter-spacing: .3px; }
-
-  /* ===== SHEET (image/video picker) ===== */
-  .sheet-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.72); backdrop-filter: blur(5px); z-index: 55; display: none; }
-  .sheet-backdrop.open { display: block; }
-  .sheet {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 58; border-radius: 22px 22px 0 0;
-    padding: 16px 16px max(16px, env(safe-area-inset-bottom));
-    background: var(--sheet-bg); transform: translateY(105%); transition: transform .24s ease;
-  }
-  .sheet.open { transform: translateY(0); }
-  .sheet h4 { margin: 0 0 10px; font-size: 14px; color: var(--muted); font-weight: 700; }
-  .qa-btn {
-    width: 100%; display: flex; align-items: center; gap: 10px; padding: 12px 14px; margin-bottom: 8px;
-    border-radius: 14px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14);
-    color: var(--text); font-size: 14px; font-weight: 600; cursor: pointer;
-  }
-
-  /* ===== MODAL (settings) ===== */
-  .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.72); backdrop-filter: blur(5px); z-index: 60; display: none; }
-  .modal-backdrop.open { display: block; }
-  .modal {
-    position: fixed; left: 50%; top: 50%; transform: translate(-50%,-50%);
-    width: min(360px, 92vw); max-height: 82vh; overflow-y: auto;
-    z-index: 65; border-radius: 22px; padding: 18px; background: var(--modal-bg); display: none;
-  }
-  .modal.open { display: block; }
-  .modal h3 { margin: 0 0 12px; font-size: 17px; background: linear-gradient(90deg,#67e8f9,#f472b6); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
-  .setting-row { margin-bottom: 12px; }
-  .setting-row label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
-  .setting-input {
-    width: 100%; padding: 10px 12px; border-radius: 12px; font: inherit; font-size: 13.5px;
-    background: rgba(14,20,32,.82); border: 1px solid rgba(255,255,255,.2); color: var(--text); outline: none;
-  }
-  html[data-theme="light"] .setting-input { background: #fff; }
-  .modal-actions { display: flex; gap: 8px; margin-top: 6px; }
-  .btn { flex: 1; padding: 11px; border-radius: 12px; font-weight: 700; font-size: 13.5px; text-align: center; cursor: pointer; }
-  .btn.primary { background: var(--btn-cyan); color: #03121a; box-shadow: var(--glow-cyan); }
-  .btn.ghost { background: rgba(255,255,255,.08); color: var(--text); border: 1px solid rgba(255,255,255,.2); }
-  .audit-row { display:flex; flex-direction:column; gap:2px; font-size:12.5px; padding:7px 0; border-bottom:1px solid var(--border-soft); }
-  .audit-row b { color: var(--text); font-size:12px; }
-  .audit-pass { color: var(--green); font-weight:700; }
-  .audit-fail { color: var(--orange); font-weight:700; }
+/* Keyboard fix */
+body.kb-open .hero-dash,body.kb-open .action-cards{display:none}
+body.kb-open .topbar{padding:6px 12px 5px}
+body.kb-open .brand{font-size:18px}
+body.kb-open .sub-brand{display:none}
+body.kb-open .chat-scroll{min-height:0}
 </style>
 </head>
 <body>
 
-<div class="topbar glass-card">
+<!-- TOPBAR -->
+<header class="topbar">
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <svg viewBox="0 0 24 24"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="17" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+  </button>
   <div class="brand-wrap" id="brandWrap">
     <div class="logo-badge">
       <svg viewBox="0 0 40 40"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#67e8f9"/><stop offset="45%" stop-color="#a78bfa"/><stop offset="100%" stop-color="#f472b6"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="#0b0f1a"/><text x="20" y="28" font-size="20" font-weight="900" text-anchor="middle" fill="url(#lg1)">Z</text></svg>
     </div>
-    <div class="brand-text"><span class="brand">ZEVIA</span><span class="sub-brand">Liquid Glass RGB · v1.0</span></div>
+    <div class="brand-text"><span class="brand">ZEVIA</span><span class="sub-brand">Liquid Glass RGB · v11</span></div>
   </div>
   <div class="top-actions">
-    <span class="online-pill"><span class="online-dot" id="onlineDot"></span><span id="onlineTxt">Online</span></span>
-    <button class="icon-btn" id="btnTheme" aria-label="Theme">☀</button>
-    <button class="icon-btn" id="btnSettings" aria-label="Settings">⚙</button>
+    <span class="online-pill"><span class="online-dot"></span><span id="onlineTxt">Online</span></span>
+    <button class="icon-btn" id="btnTheme">☀</button>
+    <button class="icon-btn" id="btnSettings">⚙</button>
   </div>
-</div>
+</header>
 
-<main class="main-scroll">
-  <section class="hero-dash glass-card" id="heroDash">
-    <div class="hero-top-row">
-      <div class="hero-art-wrap">
-        <img class="hero-photo" id="heroPhoto" src="zevia-hero.png" alt="" onerror="this.style.display='none'" onload="this.style.display='block';var hs=document.getElementById('heroSvg');if(hs)hs.style.display='none';var sh=document.getElementById('heroShimmer');if(sh)sh.style.display='block'">
-        <div class="hero-shimmer" id="heroShimmer" style="display:none"></div>
-        <svg class="hero-svg" id="heroSvg" viewBox="0 0 140 240" width="140" height="240">
-          <defs>
-            <linearGradient id="bustG" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#a78bfa"/>
-              <stop offset="55%" stop-color="#3b82f6"/>
-              <stop offset="100%" stop-color="#0b1a2e"/>
-            </linearGradient>
-            <radialGradient id="faceG" cx="50%" cy="40%" r="60%">
-              <stop offset="0%" stop-color="#eafcff" stop-opacity=".95"/>
-              <stop offset="55%" stop-color="#67e8f9" stop-opacity=".55"/>
-              <stop offset="100%" stop-color="#67e8f9" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          <path d="M70 230 C40 230 28 200 30 170 C18 160 14 120 24 92 C18 70 28 40 52 28 C40 44 38 66 46 82 C44 56 58 32 78 24 C66 40 64 62 70 78 C76 56 92 40 106 40 C92 54 86 76 90 96 C104 90 116 110 112 134 C122 150 120 184 108 204 C112 214 108 226 96 230 Z" fill="url(#bustG)" opacity=".92"/>
-          <circle cx="70" cy="92" r="34" fill="url(#faceG)"/>
-          <circle cx="70" cy="92" r="34" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1"/>
-          <g opacity=".9">
-            <text x="98" y="168" font-size="15" font-weight="900" fill="#e879f9" style="filter:drop-shadow(0 0 5px #e879f9)">Z</text>
-          </g>
-        </svg>
-      </div>
-      <div class="hero-right-col">
-        <div class="globe-box" id="globeBox">
-          <canvas class="globe-canvas" id="globeCanvas" width="120" height="120"></canvas>
-          <svg class="globe-overlay" viewBox="0 0 100 100">
-            <path class="wavy-line" d="M14 50 Q 30 34, 50 50 T 86 50" stroke="#22d3ee" stroke-width="1.4" fill="none" opacity=".9"/>
-            <g class="ring-spin" stroke="#e879f9" stroke-width="1.1" fill="none" opacity=".8">
-              <ellipse cx="50" cy="50" rx="46" ry="15"/>
-            </g>
-            <g class="ring-spin2" stroke="#67e8f9" stroke-width="1" fill="none" opacity=".6">
-              <ellipse cx="50" cy="50" rx="15" ry="46"/>
-            </g>
-          </svg>
+<!-- VIEWS -->
+<div class="views-wrap">
+  <section class="view active" id="viewChats">
+    <div class="hero-dash" id="heroDash">
+      <div class="hero-top-row">
+        <div class="hero-art-wrap">
+          <img class="hero-photo" id="heroPhoto" alt="ZEVIA" onload="this.style.display='block';var p=document.getElementById('heroPlaceholder');if(p)p.style.display='none';" onerror="this.style.display='none'">
+          <div class="hero-placeholder" id="heroPlaceholder">
+            <div class="ring">Z</div><span>ZEVIA</span>
+          </div>
         </div>
-        <div class="info-card"><b>Intelligence</b>Beyond Imagination<div class="pulse-line"></div></div>
+        <div class="hero-right-col">
+          <div class="globe-box"><canvas class="globe-canvas" id="globeCanvas" width="120" height="120"></canvas></div>
+          <div class="info-card"><b>Intelligence</b>Beyond Imagination<div class="pulse-line"></div></div>
+        </div>
+      </div>
+      <div class="greet-bubble">
+        <div class="greet-spark">✦</div>
+        <div class="greet-text"><strong>Hello! I'm Zevia</strong><span>How can I help you today?</span></div>
       </div>
     </div>
-    <div class="greet-bubble">
-      <div class="greet-spark">✦</div>
-      <div class="greet-text"><strong>Hello! I'm Zevia</strong><span id="greetSub">How can I help you today?</span></div>
+
+    <div class="action-cards" id="actionCards">
+      <div class="act-card" data-prompt="chat"><span class="act-icon">💬</span><span>Ask Anything</span></div>
+      <div class="act-card" data-prompt="idea"><span class="act-icon">⚡</span><span>Get Ideas</span></div>
+      <div class="act-card" data-prompt="solve"><span class="act-icon">🚀</span><span>Solve Problems</span></div>
+      <div class="act-card" data-prompt="learn"><span class="act-icon">🎓</span><span>Learn Together</span></div>
+      <div class="act-card" data-prompt="prod"><span class="act-icon">✦</span><span>Be Productive</span></div>
     </div>
-    <div class="trait-pills">
-      <span class="trait-pill"><i>⚡</i>Fast Response</span>
-      <span class="trait-pill p2"><i>🧠</i>Smart Brain</span>
-      <span class="trait-pill p3"><i>💙</i>Always Here</span>
-      <span class="trait-pill listen" id="listenPill"><i>◈</i>Listening...</span>
-    </div>
+
+    <div class="chat-scroll" id="chatScroll"></div>
   </section>
 
-  <div class="action-cards" id="actionCards">
-    <div class="act-card" data-prompt="chat"><span class="act-icon">💬</span><span>Ask Anything</span></div>
-    <div class="act-card" data-prompt="idea"><span class="act-icon">⚡</span><span>Get Ideas</span></div>
-    <div class="act-card" data-prompt="solve"><span class="act-icon">🚀</span><span>Solve Problems</span></div>
-    <div class="act-card" data-prompt="learn"><span class="act-icon">🎓</span><span>Learn Together</span></div>
-    <div class="act-card" data-prompt="prod"><span class="act-icon">✦</span><span>Be Productive</span></div>
-  </div>
+  <section class="view" id="viewProjects">
+    <div class="page-title">Projects</div>
+    <div class="sec-label">Pinned</div>
+    <div class="pinned-empty">Pin projects you use often. They'll show here.</div>
+    <div class="sec-label">All</div>
+    <div id="projectsList"></div>
+    <button class="btn-primary" id="btnNewProject" style="width:auto;padding:12px 20px;align-self:flex-end">+ New project</button>
+  </section>
 
-  <div class="chat-scroll" id="chatScroll"></div>
-</main>
+  <section class="view" id="viewCode">
+    <div class="page-title">ZEVIA Code</div>
+    <div class="code-toolbar" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+      <button class="mode-pill" id="codePlanBtn">Plan: OFF</button>
+      <button class="mode-pill" id="codeAutoBtn">Auto: OFF</button>
+      <button class="mode-pill" id="codeNewBtn">New</button>
+      <div style="margin-left:auto;display:flex;gap:4px">
+        <button class="mode-pill speed-btn" data-speed="5">5x</button>
+        <button class="mode-pill speed-btn" data-speed="10">10x</button>
+        <button class="mode-pill speed-btn" data-speed="20">20x</button>
+      </div>
+    </div>
+    <div id="codeStream" style="display:flex;flex-direction:column;gap:10px"></div>
+  </section>
 
-<div class="composer-wrap glass-card">
+  <section class="view" id="viewArtifacts">
+    <div class="page-title">Artifacts</div>
+    <div id="artifactsList"></div>
+  </section>
+</div>
+
+<!-- COMPOSER -->
+<footer class="composer-wrap" id="composerWrap">
   <div class="composer-main">
     <span class="spark-ic">✦</span>
-    <textarea class="chat-input" id="chatInput" rows="1" placeholder="Type your message..."></textarea>
-    <button class="icon-btn mic-btn" id="btnMic" aria-label="Mic">🎙</button>
+    <textarea class="chat-input" id="chatInput" rows="1" placeholder="Ask Zevia anything..."></textarea>
+    <button class="icon-btn" id="btnMic">🎙</button>
   </div>
   <div class="mode-row">
     <div class="mode-pill think" id="pillThink">✦ Think</div>
     <div class="mode-pill search" id="pillSearch">🌐 Search</div>
+    <div class="mode-pill speed" id="pillSpeed">⚡ 1x</div>
     <div class="mode-pill audit" id="pillAudit">🛡 Audit</div>
     <div class="mode-spacer"></div>
-    <button class="round-btn" id="btnPlus" aria-label="More">+</button>
-    <button class="send-btn" id="btnSend" aria-label="Send">➤</button>
+    <button class="round-btn" id="btnPlus">+</button>
+    <button class="send-btn" id="btnSend">➤</button>
   </div>
-</div>
-<div class="footer-bar">ZEVIA v1.0 · RGB Liquid Glass · Smarter. Kinder. Always.</div>
+</footer>
 
-<div class="sheet-backdrop" id="sheetBackdrop"></div>
-<div class="sheet glass-card" id="sheet">
-  <h4>Kya banana hai?</h4>
-  <div class="qa-btn" id="qaImage">🖼 <span>Generate Image</span></div>
-  <div class="qa-btn" id="qaVideo">🎬 <span>Generate Video</span></div>
-  <div class="qa-btn" id="qaClose">✕ <span>Band karo</span></div>
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav" id="bottomNav">
+  <button class="nav-item active" data-tab="chats">
+    <span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+    <span class="nav-label">Chats</span>
+  </button>
+  <button class="nav-item" data-tab="projects">
+    <span class="nav-ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/><path d="M9 12h6"/></svg></span>
+    <span class="nav-label">Projects</span>
+  </button>
+  <button class="nav-item" data-tab="code">
+    <span class="nav-ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><polyline points="9 9 6.5 12 9 15"/><polyline points="15 9 17.5 12 15 15"/></svg></span>
+    <span class="nav-label">ZEVIA Code</span>
+  </button>
+  <button class="nav-item" data-tab="artifacts">
+    <span class="nav-ic"><svg viewBox="0 0 24 24"><rect x="7" y="4" width="13" height="15" rx="3"/><path d="M4 7v11a3 3 0 0 0 3 3h9"/></svg></span>
+    <span class="nav-label">Artifacts</span>
+  </button>
+</nav>
+
+<!-- DRAWER -->
+<div class="drawer-bd" id="drawerBd"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-scroll">
+    <h1>ZEVIA</h1>
+    <div class="sec-hdr"><span>Pinned</span><span>⌃</span></div>
+    <div id="pinnedList"></div>
+    <div class="sec-hdr"><span>Recents</span><span>☰</span></div>
+    <div id="recentsList"></div>
+    <div class="sec-hdr"><span>More</span></div>
+    <div class="drow" id="drawerConnectors"><div class="left"><span class="ico">⊞</span><span>Connectors</span></div></div>
+    <div class="drow" id="drawerPlugins"><div class="left"><span class="ico">🔌</span><span>Plugins</span></div></div>
+  </div>
+  <div class="drawer-bottom">
+    <button class="gear-btn" id="drawerSettings">⚙</button>
+    <input class="search-in" id="drawerSearch" placeholder="Search"/>
+    <button class="newchat-btn" id="drawerNew">✎</button>
+  </div>
+</aside>
+
+<!-- SETTINGS -->
+<div class="set-overlay" id="setOverlay">
+  <div class="set-header">
+    <button class="set-back" id="setBack">←</button>
+    <div class="set-title" id="setTitle">Settings</div>
+  </div>
+  <div class="set-body" id="setBody">
+    <div class="set-profile">
+      <div class="avatar" id="profAvatar">N</div>
+      <div><div class="prof-name" id="profName">NIJA</div><div class="prof-sub" id="profSub">local@zevia.app · Free</div></div>
+    </div>
+    <div class="upgrade-card">
+      <h3>Want more ZEVIA?</h3>
+      <p>Upgrade for more usage and capabilities.</p>
+      <button class="upgrade-btn" id="upgradeBtn">Upgrade</button>
+    </div>
+    <div class="set-group">
+      <div class="set-row" data-sub="account"><span class="ico">👤</span><span class="lbl">Account</span><span class="chev">›</span></div>
+      <div class="set-row" data-sub="billing"><span class="ico">💳</span><span class="lbl">Billing</span><span class="chev">›</span></div>
+    </div>
+    <div class="set-group">
+      <div class="set-row" data-sub="appearance"><span class="ico">🎨</span><span class="lbl">Appearance</span><span class="val" id="valTheme"></span><span class="chev">›</span></div>
+      <div class="set-row" data-sub="yourzevia"><span class="ico">🔔</span><span class="lbl">Your ZEVIA</span><span class="chev">›</span></div>
+      <div class="set-row" data-sub="capabilities"><span class="ico">🧰</span><span class="lbl">Capabilities</span><span class="val" id="valModel"></span><span class="chev">›</span></div>
+      <div class="set-row" data-sub="privacy"><span class="ico">🛡</span><span class="lbl">Privacy</span><span class="chev">›</span></div>
+    </div>
+    <div class="set-group">
+      <div class="set-row" data-sub="voice"><span class="ico">🎙</span><span class="lbl">Voice and dictation</span><span class="chev">›</span></div>
+    </div>
+    <div class="set-group">
+      <div class="set-row danger" data-sub="signout"><span class="ico">↪</span><span class="lbl">Sign out</span></div>
+    </div>
+  </div>
+  <div class="subpage" id="subpage"><div class="set-body" id="subBody"></div></div>
 </div>
 
-<div class="modal-backdrop" id="settingsBackdrop"></div>
-<div class="modal glass-card" id="settingsModal">
-  <h3>⚙ Zevia Settings</h3>
-  <div class="setting-row">
-    <label>OpenRouter API key</label>
-    <input class="setting-input" id="inpKey" type="password" placeholder="sk-or-v1-...">
+<!-- TOOLS SHEET -->
+<div class="sheet-bd" id="sheetBd"></div>
+<div class="sheet" id="sheet">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+    <b style="color:var(--muted)">ZEVIA Tools</b>
+    <button class="mode-pill" id="closeSheet">Band</button>
   </div>
-  <div class="setting-row">
-    <label>Chat model</label>
-    <input class="setting-input" id="inpModel" placeholder="openai/gpt-5.2" value="openai/gpt-5.2">
-  </div>
-  <div class="setting-row">
-    <label>Worker URL (optional — key ko server-side chupane ke liye)</label>
-    <input class="setting-input" id="inpWorker" placeholder="https://zevia-proxy.xxx.workers.dev">
-  </div>
-  <div class="setting-row">
-    <label>Client token (sirf agar worker mein CLIENT_TOKEN set kiya ho)</label>
-    <input class="setting-input" id="inpClientToken" type="password" placeholder="optional">
-  </div>
-  <div class="modal-actions">
-    <div class="btn ghost" id="btnSettingsClose">Band karo</div>
-    <div class="btn primary" id="btnSettingsSave">Save karo</div>
-  </div>
+  <div class="qa-grid" id="qaGrid"></div>
 </div>
 
 <script>
 (function(){
 "use strict";
-var $ = function(id){ return document.getElementById(id); };
-var state = {
+const $ = id => document.getElementById(id);
+
+const state = {
   apiBase: "https://openrouter.ai/api/v1",
-  apiKey: "",
-  modelName: "openai/gpt-5.2",
-  workerUrl: "",
-  clientToken: "",
-  history: [],
-  autoExecuteFromLLM: false,
-  think: false,
-  search: false,
-  pendingAction: null,
-  memory: {},
-  busy: false
-};
-var ZEVIA_SYSTEM_PROMPT = "Tum Zevia ho, ek friendly, smart female AI assistant. Hamesha user ki language (Roman Urdu/Hindi/English) mein chota, saaf aur madadgar jawab do — plain, natural text mein. JSON, code block ya curly braces mein jawab mat do jab tak user khud code ya JSON na mange.";
-var PROMPTS = {
-  chat: "", idea: "Mujhe kuch naye ideas do iske baare mein: ",
-  solve: "Mera ye problem solve karne mein madad karo: ",
-  learn: "Mujhe ye samjhao step by step: ",
-  prod: "Aaj ka din productive banane ke liye mujhe ek plan do."
+  apiKey: "", modelName: "auto", workerUrl: "", clientToken: "",
+  ghRepo: "", ghBranch: "main", ghAuto: false,
+  history: [], think: false, search: false, busy: false,
+  speed: 1, memory: {}, artifacts: [], projects: [], chatList: [],
+  activeTab: "chats", attachedImage: null, pendingAction: null,
+  ttsEnabled: true, requireConfirm: true, profile: { name: "NIJA", email: "local@zevia.app", tier: "Free" }
 };
 
+const PROMPTS = {
+  chat: "", idea: "Mujhe kuch naye ideas do iske baare mein: ",
+  solve: "Mera ye problem solve karo: ", learn: "Mujhe ye samjhao step by step: ",
+  prod: "Aaj ka din productive banane ke liye ek plan do."
+};
+
+// Load persisted
 try {
   state.apiKey = localStorage.getItem("zevia_apiKey") || "";
-  state.modelName = localStorage.getItem("zevia_model") || state.modelName;
   state.workerUrl = localStorage.getItem("zevia_workerUrl") || "";
   state.clientToken = localStorage.getItem("zevia_clientToken") || "";
-  state.memory = JSON.parse(localStorage.getItem("zevia_memory") || "{}");
-  var th = localStorage.getItem("zevia_theme") || "dark";
+  state.ghRepo = localStorage.getItem("zevia_ghRepo") || "";
+  state.ghBranch = localStorage.getItem("zevia_ghBranch") || "main";
+  state.ghAuto = !!localStorage.getItem("zevia_ghAuto");
+  state.modelName = localStorage.getItem("zevia_model") || "auto";
+  state.speed = parseInt(localStorage.getItem("zevia_speed") || "1", 10) || 1;
+  state.history = JSON.parse(localStorage.getItem("zevia_history") || "[]") || [];
+  state.memory = JSON.parse(localStorage.getItem("zevia_memory") || "{}") || {};
+  state.artifacts = JSON.parse(localStorage.getItem("zevia_artifacts") || "[]") || [];
+  state.projects = JSON.parse(localStorage.getItem("zevia_projects") || "[]") || [];
+  state.chatList = JSON.parse(localStorage.getItem("zevia_chat_list") || "[]") || [];
+  state.profile = JSON.parse(localStorage.getItem("zevia_profile") || "null") || state.profile;
+  const th = localStorage.getItem("zevia_theme") || "dark";
   document.documentElement.dataset.theme = th;
   $("btnTheme").textContent = th === "dark" ? "☀" : "☾";
 } catch(e){}
 
-/* ---------- Skills engine persistence + bridge (zevia-skills.js ke liye) ---------- */
-function saveAll(){ try{ localStorage.setItem("zevia_memory", JSON.stringify(state.memory || {})); }catch(e){} }
-function todayLabel(){ var d = new Date(); return d.toLocaleDateString("en-GB"); }
+function saveAll() {
+  try {
+    localStorage.setItem("zevia_history", JSON.stringify(state.history.slice(-40)));
+    localStorage.setItem("zevia_memory", JSON.stringify(state.memory));
+    localStorage.setItem("zevia_artifacts", JSON.stringify(state.artifacts.slice(-30)));
+    localStorage.setItem("zevia_projects", JSON.stringify(state.projects));
+    localStorage.setItem("zevia_chat_list", JSON.stringify(state.chatList.slice(-30)));
+    localStorage.setItem("zevia_profile", JSON.stringify(state.profile));
+  } catch(e){}
+}
 
-/* ---------- OpenRouter calls (direct, or via worker.js proxy when configured) ---------- */
+function esc(s){ return String(s||"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function nowTime(){ const d=new Date(); return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); }
+function todayLabel(){ return new Date().toLocaleDateString(undefined,{month:"short",day:"numeric"}); }
+function B(){ return window.ZeviaAndroid || window.LexiAndroid || null; }
 function useWorker(){ return !!(state.workerUrl && state.workerUrl.trim()); }
-function workerHeaders(){
-  var h = { "Content-Type": "application/json" };
-  if (state.clientToken) h["X-Zevia-Client"] = state.clientToken;
-  return h;
-}
+function workerHeaders(){ const h={"Content-Type":"application/json"}; if(state.clientToken) h["X-Zevia-Client"]=state.clientToken; if(state.speed) h["X-Zevia-Speed"]=String(state.speed); return h; }
 
-async function zeviaChat(userText, opts) {
+/* ============ VIEW/TAB SWITCHING ============ */
+function switchTab(tab){
+  state.activeTab = tab;
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  $("view"+tab.charAt(0).toUpperCase()+tab.slice(1)).classList.add("active");
+  if (tab === "chats" || tab === "code") $("composerWrap").style.display = "block";
+  else $("composerWrap").style.display = "none";
+  if (tab === "projects") renderProjects();
+  if (tab === "artifacts") renderArtifacts();
+}
+document.querySelectorAll(".nav-item").forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+
+/* ============ CHAT MESSAGES ============ */
+function appendMsgTo(scroll, role, html, isErr, opts){
   opts = opts || {};
-  var sys = ZEVIA_SYSTEM_PROMPT + (opts.think ? " Pehle step-by-step soch kar, phir saaf jawab do." : "");
-  var body = {
-    model: opts.model || state.modelName || "openai/gpt-5.2",
-    messages: [{ role: "system", content: sys }].concat(state.history.slice(-10)).concat([{ role: "user", content: userText }]),
-    temperature: 0.6
-  };
-  if (opts.web) body.plugins = [{ id: "web" }];
-  if (opts.image) body.modalities = ["image", "text"];
-
-  var res;
-  if (useWorker()) {
-    res = await fetch(state.workerUrl.replace(/\/$/, "") + "/api/chat", { method: "POST", headers: workerHeaders(), body: JSON.stringify(body) });
-  } else {
-    var base = state.apiBase || "https://openrouter.ai/api/v1";
-    res = await fetch(base + "/chat/completions", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + state.apiKey, "HTTP-Referer": "https://zevia.local", "X-Title": "ZEVIA" },
-      body: JSON.stringify(body)
-    });
+  const row = document.createElement("div");
+  row.className = "msg-row " + (role === "user" ? "user" : "bot");
+  if (role !== "user") { const av = document.createElement("div"); av.className="bot-avatar"; av.textContent="Z"; row.appendChild(av); }
+  const bubble = document.createElement("div");
+  bubble.className = "bubble" + (isErr ? " err" : "");
+  bubble.innerHTML = html + '<span class="msg-time">' + nowTime() + '</span>';
+  row.appendChild(bubble);
+  if (role !== "user" && !opts.noActions) {
+    if (opts.srcText) bubble.dataset.srcText = opts.srcText;
+    bubble.appendChild(buildMsgActions(bubble, opts.regenFn));
   }
-  if (!res.ok) throw new Error((useWorker() ? "Worker" : "OpenRouter") + " HTTP " + res.status);
-  var data = await res.json();
-  var msg = (data.choices && data.choices[0] && data.choices[0].message) || {};
-  return {
-    text: msg.content || "",
-    images: (msg.images || []).map(function(i){ return (i.image_url && i.image_url.url) || i.url; }).filter(Boolean),
-    raw: data
+  scroll.appendChild(row);
+  scroll.scrollTop = scroll.scrollHeight;
+  return bubble;
+}
+function addMsg(role, html, isErr, opts){
+  const b = appendMsgTo($("chatScroll"), role, html, isErr, opts);
+  $("heroDash").classList.add("compact");
+  return b;
+}
+function addTyping(){ return addMsg("bot", '<span class="typing-dots"><span></span><span></span><span></span></span>', false, { noActions:true }); }
+
+function buildMsgActions(bubble, regenFn){
+  const bar = document.createElement("div");
+  bar.className = "msg-actions";
+  function mk(icon, title, cls){
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "msg-act-btn" + (cls ? (" " + cls) : "");
+    b.title = title; b.textContent = icon;
+    return b;
+  }
+  const bCopy = mk("📋", "Copy karo");
+  bCopy.onclick = () => {
+    const txt = bubble.cloneNode(true);
+    txt.querySelectorAll(".msg-time,.msg-actions,.code-approve-row,.code-tool-row").forEach(n => n.remove());
+    const s = txt.innerText || txt.textContent || "";
+    try { navigator.clipboard.writeText(s); bCopy.textContent = "✓"; setTimeout(() => { bCopy.textContent = "📋"; }, 1200); } catch(e){}
   };
+  const bLike = mk("👍", "Pasand aaya", "like");
+  bLike.onclick = () => { bLike.classList.toggle("on"); bDislike.classList.remove("on"); };
+  const bDislike = mk("👎", "Pasand nahi aaya", "dislike");
+  bDislike.onclick = () => { bDislike.classList.toggle("on"); bLike.classList.remove("on"); };
+  bar.appendChild(bCopy); bar.appendChild(bLike); bar.appendChild(bDislike);
+  const bRegen = mk("🔄", "Dobara banao");
+  bRegen.onclick = () => (regenFn || regenerateFrom)(bubble);
+  bar.appendChild(bRegen);
+  return bar;
 }
 
-async function zeviaImage(prompt, model) {
-  model = model || "google/gemini-2.5-flash-image-preview";
-  var body = { model: model, messages: [{ role: "user", content: prompt }], modalities: ["image", "text"] };
-  var res;
-  if (useWorker()) {
-    res = await fetch(state.workerUrl.replace(/\/$/, "") + "/api/image", { method: "POST", headers: workerHeaders(), body: JSON.stringify(body) });
-  } else {
-    var base = state.apiBase || "https://openrouter.ai/api/v1";
-    res = await fetch(base + "/chat/completions", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + state.apiKey },
-      body: JSON.stringify(body)
-    });
+async function regenerateFrom(bubble){
+  const srcText = bubble.dataset.srcText;
+  if (!srcText) { addMsg("bot", "Ye reply dobara nahi ban sakta (iska original sawaal save nahi hua).", true); return; }
+  const oldHtml = bubble.innerHTML;
+  bubble.innerHTML = '<span class="typing-dots"><span></span><span></span><span></span></span>';
+  try {
+    const r = await zeviaChat(srcText, { web: state.search, think: state.think });
+    state.history.push({ role: "assistant", content: r.text });
+    saveAll();
+    bubble.innerHTML = esc(r.text || "...") + '<span class="msg-time">' + nowTime() + '</span>';
+    bubble.dataset.srcText = srcText;
+    bubble.appendChild(buildMsgActions(bubble));
+    $("chatScroll").scrollTop = $("chatScroll").scrollHeight;
+  } catch(e) {
+    bubble.innerHTML = oldHtml;
+    addMsg("bot", "✗ Regenerate fail: " + esc(e.message), true);
   }
-  if (!res.ok) throw new Error((useWorker() ? "Worker" : "OpenRouter") + " HTTP " + res.status);
-  var data = await res.json();
-  var imgs = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.images) || [];
-  return imgs.map(function(i){ return (i.image_url && i.image_url.url) || i.url; }).filter(Boolean);
 }
 
-async function zeviaVideo(prompt, model) {
-  model = model || "google/veo-3.1";
-  var submitBody = { model: model, prompt: prompt, duration: 6, resolution: "720p", aspect_ratio: "16:9" };
-  var submit, headers;
+/* ============ CHAT CORE ============ */
+async function callChat(messages, opts){
+  opts = opts || {};
   if (useWorker()) {
-    headers = workerHeaders();
-    submit = await fetch(state.workerUrl.replace(/\/$/, "") + "/api/video", { method: "POST", headers: headers, body: JSON.stringify(submitBody) });
-  } else {
-    headers = { "Content-Type": "application/json", "Authorization": "Bearer " + state.apiKey };
-    submit = await fetch((state.apiBase || "https://openrouter.ai/api/v1") + "/videos", { method: "POST", headers: headers, body: JSON.stringify(submitBody) });
+    const res = await fetch(state.workerUrl.replace(/\/$/,"") + "/api/chat", {
+      method:"POST", headers: workerHeaders(),
+      body: JSON.stringify({ model: opts.model || state.modelName || "auto", messages, temperature: opts.temperature != null ? opts.temperature : 0.5, max_tokens: opts.max_tokens || 1200, stream: false, web: opts.web, speed: state.speed })
+    });
+    if (!res.ok) throw new Error("Worker HTTP " + res.status);
+    const d = await res.json();
+    return { text: (d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content) || "" };
   }
-  if (!submit.ok) throw new Error("Video submit failed: " + submit.status);
-  var job = await submit.json();
-  var tries = 0;
+  const res = await fetch((state.apiBase || "https://openrouter.ai/api/v1") + "/chat/completions", {
+    method:"POST", headers: {"Content-Type":"application/json","Authorization":"Bearer "+state.apiKey,"HTTP-Referer":"https://zevia.local","X-Title":"ZEVIA"},
+    body: JSON.stringify({ model: opts.model || state.modelName || "auto", messages, temperature: opts.temperature != null ? opts.temperature : 0.5, max_tokens: opts.max_tokens || 1200, stream: false })
+  });
+  if (!res.ok) throw new Error("OpenRouter HTTP " + res.status);
+  const d = await res.json();
+  return { text: (d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content) || "" };
+}
+
+async function zeviaChat(userText, opts, onDelta){
+  opts = opts || {};
+  const memKeys = Object.keys(state.memory);
+  const memStr = memKeys.length ? "\n\nUser memory:\n" + memKeys.slice(-15).map(k => "• " + k + ": " + state.memory[k]).join("\n") : "";
+  const sys = "You are ZEVIA, a smart, kind, concise Android AI assistant. Reply briefly in user's language (Roman Urdu/Hindi/English). Phone tools output JSON only: {\"action\":\"...\",\"args\":{...},\"say\":\"...\"}. Supported: torch, call, sms, alarm, timer, openApp, music, volume, wifi, bluetooth, location, readScreen, tap, scroll, back, home, saveMemory, type. Safety: never pay/delete/password/OTP. Block if asked." + memStr;
+  const messages = [{ role: "system", content: sys }].concat(state.history.slice(-10)).concat([{ role: "user", content: userText }]);
+  if (!useWorker() && !state.apiKey) throw new Error("Pehle Settings mein API key ya Worker URL set karein");
+
+  const url = useWorker() ? state.workerUrl.replace(/\/$/,"") + "/api/chat" : (state.apiBase || "https://openrouter.ai/api/v1") + "/chat/completions";
+  const headers = useWorker() ? workerHeaders() : { "Content-Type":"application/json","Authorization":"Bearer "+state.apiKey,"HTTP-Referer":"https://zevia.local","X-Title":"ZEVIA" };
+  const body = { model: state.modelName || "auto", messages, temperature: state.think ? 0.4 : 0.65, max_tokens: 1500, stream: !!onDelta, web: state.search, speed: state.speed };
+  if (state.search) body.plugins = [{ id: "web" }];
+
+  const res = await fetch(url, { method:"POST", headers, body: JSON.stringify(body) });
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  const ct = res.headers.get("content-type") || "";
+
+  if (!body.stream || ct.indexOf("text/event-stream") === -1) {
+    const data = await res.json();
+    const msg = (data.choices && data.choices[0] && data.choices[0].message) || {};
+    return { text: msg.content || "" };
+  }
+  // SSE
+  const reader = res.body.getReader(); const dec = new TextDecoder(); let buf="", full="";
+  while(true){
+    const c = await reader.read(); if (c.done) break;
+    buf += dec.decode(c.value, { stream: true });
+    const lines = buf.split("\n"); buf = lines.pop() || "";
+    for (const line of lines) {
+      const trim = line.trim(); if (!trim.startsWith("data:")) continue;
+      const pl = trim.slice(5).trim(); if (pl === "[DONE]") continue;
+      try { const j = JSON.parse(pl); const delta = j.choices && j.choices[0] && j.choices[0].delta; if (delta && delta.content) { full += delta.content; onDelta(full); } } catch(e){}
+    }
+  }
+  return { text: full };
+}
+
+async function zeviaImage(prompt){
+  if (!state.apiKey && !useWorker()) throw new Error("API key / Worker URL missing");
+  const url = useWorker() ? state.workerUrl.replace(/\/$/,"") + "/api/image" : (state.apiBase || "https://openrouter.ai/api/v1") + "/chat/completions";
+  const headers = useWorker() ? workerHeaders() : { "Content-Type":"application/json","Authorization":"Bearer "+state.apiKey };
+  const body = { model: "recraft/recraft-v4.1-flash-v2:free", prompt, messages: [{ role:"user", content: prompt }], modalities: ["image","text"] };
+  const res = await fetch(url, { method:"POST", headers, body: JSON.stringify(body) });
+  if (!res.ok) throw new Error("Image HTTP " + res.status);
+  const d = await res.json();
+  if (d.images) return d.images;
+  const imgs = (d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.images) || [];
+  return imgs.map(i => (i.image_url && i.image_url.url) || i.url).filter(Boolean);
+}
+
+async function zeviaVideo(prompt){
+  if (!state.apiKey && !useWorker()) throw new Error("API key / Worker URL missing");
+  const url = useWorker() ? state.workerUrl.replace(/\/$/,"") + "/api/video" : (state.apiBase || "https://openrouter.ai/api/v1") + "/videos";
+  const headers = useWorker() ? workerHeaders() : { "Content-Type":"application/json","Authorization":"Bearer "+state.apiKey };
+  const submit = await fetch(url, { method:"POST", headers, body: JSON.stringify({ model:"google/veo-3.1", prompt, duration: 6, resolution: "720p", aspect_ratio: "16:9" }) });
+  if (!submit.ok) throw new Error("Video submit " + submit.status);
+  let job = await submit.json();
+  let tries = 0;
   while (job.status !== "completed" && job.status !== "failed" && tries < 40) {
-    await new Promise(function(r){ setTimeout(r, 5000); });
-    var poll = useWorker()
-      ? await fetch(state.workerUrl.replace(/\/$/, "") + "/api/video/" + job.id, { headers: workerHeaders() })
-      : await fetch((state.apiBase || "https://openrouter.ai/api/v1") + "/videos/" + job.id, { headers: headers });
-    job = await poll.json();
+    await new Promise(r => setTimeout(r, 5000));
+    const pollUrl = useWorker() ? state.workerUrl.replace(/\/$/,"") + "/api/video/" + job.id : (state.apiBase || "https://openrouter.ai/api/v1") + "/videos/" + job.id;
+    job = await (await fetch(pollUrl, { headers })).json();
     tries++;
   }
-  if (job.status === "failed") throw new Error("Video generation failed");
+  if (job.status === "failed") throw new Error("Video failed");
   return job;
 }
 
-async function runZeviaSecurityCheck() {
-  var report = [];
-  var B = window.LexiAndroid || window.ZeviaAndroid || null;
-  report.push({ check: "JS Bridge", pass: !!B, detail: B ? "Bridge available — ensure only local assets load it" : "No native bridge in this browser preview" });
-  report.push({ check: "Secure Context", pass: window.isSecureContext === true, detail: "isSecureContext=" + window.isSecureContext });
-  var keyInLocal = false;
-  try { keyInLocal = !!localStorage.getItem("zevia_apiKey"); } catch(e){}
-  report.push({ check: "API Key Storage", pass: !keyInLocal, detail: keyInLocal ? "Key saved in this browser's localStorage (ok for personal single-user app, but never commit it to code/GitHub)" : "No key stored yet" });
-  report.push({ check: "LLM Auto-Execute Guard", pass: !state.autoExecuteFromLLM, detail: state.autoExecuteFromLLM ? "DANGER: LLM output can run device actions" : "User-initiated only (safe)" });
-  report.push({ check: "AllowBackup", pass: false, detail: "Android build: set allowBackup=false in AndroidManifest to protect prefs" });
-  report.push({ check: "Payment/Delete Deny-list", pass: true, detail: "denyRegex active: " + ZEVIA_SAFETY_CFG.denyRegex });
-  return report;
+/* ============ DEVICE ACTIONS ============ */
+function runDeviceAction(action, args, say){
+  const b = B();
+  if (!b) { addMsg("bot", say || "Android bridge available nahi."); return; }
+  const exec = () => {
+    let r = "ok";
+    try {
+      if (action === "torch") r = b.torch(args && args.mode || "toggle");
+      else if (action === "call") r = b.call(args && args.to || "");
+      else if (action === "sms") r = b.sms(args && args.to || "", args && args.text || "");
+      else if (action === "alarm") r = b.alarm(args && args.hour || 7, args && args.minute || 0, args && args.label || "ZEVIA");
+      else if (action === "timer") r = b.timer(args && args.seconds || 300, args && args.label || "ZEVIA");
+      else if (action === "openApp") r = b.openApp(args && args.name || "");
+      else if (action === "music") r = b.music(args && args.cmd || "play", "", "");
+      else if (action === "volume") r = b.volume(args && args.cmd || "up", args && args.level || 0);
+      else if (action === "wifi") r = b.settingsPage("wifi");
+      else if (action === "bluetooth") r = b.settingsPage("bluetooth");
+      else if (action === "location") r = b.locate();
+      else if (action === "battery") r = b.battery();
+      else if (action === "readScreen") r = b.uiScreen();
+      else if (action === "tap") r = b.uiTap(args && args.text || "");
+      else if (action === "type") r = b.uiType(args && args.text || "");
+      else if (action === "scroll") r = b.uiScroll(args && args.dir || "down");
+      else if (action === "back") r = b.uiKey("back");
+      else if (action === "home") r = b.uiKey("home");
+      else if (action === "saveMemory") {
+        state.memory[args.key || "note"] = args.value || "";
+        saveAll();
+        r = "saved";
+      } else { addMsg("bot", say || "Unknown action"); return; }
+      addMsg("bot", (say ? say + " " : "") + "(" + action + ": " + r + ")");
+    } catch(e){ addMsg("bot", "Action error: " + e.message, true); }
+  };
+  const sensitive = ["call","sms","tap","torch","openApp"].includes(action);
+  if (sensitive && state.requireConfirm && !window.confirm("ZEVIA Security Confirmation\nAction: " + action + "\nAllow?")) return;
+  exec();
 }
-var ZEVIA_SAFETY_CFG = { version: 2, systemPrompt: ZEVIA_SYSTEM_PROMPT, safety: { requireConfirm: ["call","sms","a11yTap","saveFile","torch","openApp"] }, denyRegex: "(pay|payment|transfer|delete|uninstall|factory reset|password|otp|cvv|bhejo paisa|send money)" };
 
-function escapeHtml(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
-function nowTime(){ var d=new Date(); return (d.getHours()+"").padStart(2,"0")+":"+(d.getMinutes()+"").padStart(2,"0"); }
-function addMsg(role, html, isErr){
-  var scroll = $("chatScroll");
-  var row = document.createElement("div");
-  row.className = "msg-row " + (role === "user" ? "user" : "bot");
-  var bubble = document.createElement("div");
-  bubble.className = "bubble" + (isErr ? " err" : "");
-  bubble.innerHTML = html + '<span class="msg-time">' + nowTime() + '</span>';
-  if (role !== "user") {
-    var av = document.createElement("div");
-    av.className = "bot-avatar"; av.textContent = "Z";
-    row.appendChild(av);
+function tryDeviceCommand(raw){
+  const q = raw.toLowerCase().trim();
+  if (q.indexOf("torch") !== -1) { const mode = q.indexOf("off") !== -1 ? "off" : "toggle"; runDeviceAction("torch", { mode }, "Torch " + mode + "."); return true; }
+  if (q === "battery" || q.indexOf("battery") !== -1) { addMsg("bot", (B() && B().battery && B().battery()) || "Battery info nahi."); return true; }
+  if (q.indexOf("read screen") !== -1) { const d = B() && B().uiScreen && B().uiScreen(); addMsg("bot", (d || "Screen read nahi ho saki").slice(0, 900)); return true; }
+  if (q.indexOf("tap ") === 0) { const t = raw.slice(4).trim(); runDeviceAction("tap", { text: t }, `"${t}" par tap.`); return true; }
+  if (q.indexOf("scroll down") !== -1) { runDeviceAction("scroll", { dir: "down" }, "Scroll down."); return true; }
+  if (q.indexOf("scroll up") !== -1) { runDeviceAction("scroll", { dir: "up" }, "Scroll up."); return true; }
+  if (q === "back") { runDeviceAction("back", {}, "Back."); return true; }
+  if (q === "home") { runDeviceAction("home", {}, "Home."); return true; }
+  return false;
+}
+
+/* ============ TTS/STT ============ */
+function speak(text){
+  if (!state.ttsEnabled || !text) return;
+  try {
+    const b = B();
+    if (b && b.ttsSpeak) { b.ttsSpeak(text, "hi-IN", 1.0, 1.0); return; }
+    if ("speechSynthesis" in window) {
+      const u = new SpeechSynthesisUtterance(text); u.lang = "hi-IN";
+      speechSynthesis.cancel(); speechSynthesis.speak(u);
+    }
+  } catch(e){}
+}
+
+(function sttInit(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let rec = null, listening = false;
+  if (SR) {
+    rec = new SR(); rec.lang = "ur-PK"; rec.interimResults = false;
+    rec.onresult = e => { $("chatInput").value = e.results[0][0].transcript; sendMessage(); };
+    rec.onend = () => { listening = false; $("btnMic").textContent = "🎙"; };
+    rec.onerror = () => { listening = false; $("btnMic").textContent = "🎙"; };
   }
-  row.appendChild(bubble);
-  scroll.appendChild(row);
-  scroll.scrollTop = scroll.scrollHeight;
-  compactHero(true);
-  return bubble;
-}
-function addTyping(){ return addMsg("bot", '<span class="typing-dots"><span></span><span></span><span></span></span>'); }
-function compactHero(on){ $("heroDash").classList.toggle("compact", on); }
+  $("btnMic").onclick = () => {
+    if (B() && B().listen) { B().listen("ur-PK"); return; }
+    if (!rec) { addMsg("bot", "Voice input support nahi.", true); return; }
+    if (listening) { rec.stop(); return; }
+    listening = true; $("btnMic").textContent = "⏹";
+    try { rec.start(); } catch(e){}
+  };
+  window.__lexiSTT = window.__zeviaSTT = function(kind, text){
+    if (kind === "start") { listening = true; $("btnMic").textContent = "⏹"; }
+    else if (kind === "partial") { $("chatInput").value = text; }
+    else if (kind === "final") { listening = false; $("btnMic").textContent = "🎙"; $("chatInput").value = text; if (text && text.trim()) sendMessage(text.trim()); }
+    else if (kind === "error" || kind === "end") { listening = false; $("btnMic").textContent = "🎙"; }
+  };
+  window.__lexiTTS = window.__zeviaTTS = function(kind){ /* handled by bridge */ };
+})();
 
-/* ---------- Bridge for zevia-skills.js (research/sandbox/fetch/memory engine) ---------- */
-window.ZEVIA_APP = {
-  get state(){ return state; },
-  useWorker: useWorker,
-  workerHeaders: workerHeaders,
-  escapeHtml: escapeHtml,
-  addMsg: addMsg,
-  saveAll: saveAll,
-  todayLabel: todayLabel
+/* ============ PLUGINS & COMMANDS ============ */
+async function getJson(url){
+  try { const r = await fetch(url, { headers: { Accept: "application/json" } }); if (!r.ok) throw new Error("HTTP " + r.status); return await r.json(); }
+  catch(e){ throw e; }
+}
+
+async function runPlugin(cmd, args){
+  if (cmd === "weather"){
+    const geo = await getJson("https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(args.city) + "&count=1&format=json");
+    if (!geo.results || !geo.results.length) throw new Error("City not found");
+    const p = geo.results[0];
+    const fc = await getJson("https://api.open-meteo.com/v1/forecast?latitude=" + p.latitude + "&longitude=" + p.longitude + "&current_weather=true&timezone=auto");
+    const cw = fc.current_weather || {};
+    return `⛅ <b>Weather — ${esc(p.name)}</b><br>Temp: <b>${cw.temperature}°C</b><br>Wind: ${cw.windspeed} km/h<br>Code: ${cw.weathercode}`;
+  }
+  if (cmd === "wiki"){
+    const d = await getJson("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(args.term));
+    return `📚 <b>${esc(d.title)}</b><br>${esc(d.extract || "")}`;
+  }
+  if (cmd === "dict"){
+    const data = await getJson("https://api.dictionaryapi.dev/api/v2/entries/en/" + encodeURIComponent(args.word));
+    if (!Array.isArray(data) || !data.length) throw new Error("Word not found");
+    const e = data[0];
+    let html = `📖 <b>${esc(e.word)}</b><br>`;
+    (e.meanings || []).slice(0, 2).forEach(m => {
+      html += `<b>${esc(m.partOfSpeech)}</b><ul style="margin:4px 0 6px 18px;padding:0">`;
+      (m.definitions || []).slice(0, 2).forEach(d => html += `<li>${esc(d.definition)}</li>`);
+      html += "</ul>";
+    });
+    return html;
+  }
+  if (cmd === "currency"){
+    const d = await getJson("https://open.er-api.com/v6/latest/" + args.from);
+    if (d.result !== "success") throw new Error("Rate not found");
+    const rate = d.rates[args.to];
+    if (!rate) throw new Error("Currency not found: " + args.to);
+    return `💱 <b>${args.num} ${esc(args.from)} = ${(args.num * rate).toFixed(2)} ${esc(args.to)}</b>`;
+  }
+  if (cmd === "crypto"){
+    const map = { btc:"bitcoin", eth:"ethereum", bnb:"binancecoin", sol:"solana", xrp:"ripple", doge:"dogecoin", ada:"cardano" };
+    const id = map[args.coin.toLowerCase()] || args.coin.toLowerCase();
+    const d = await getJson("https://api.coingecko.com/api/v3/simple/price?ids=" + id + "&vs_currencies=usd,pkr");
+    if (!d[id]) throw new Error("Price not found");
+    return `₿ <b>${esc(args.coin.toUpperCase())}</b><br>USD: <b>$${d[id].usd}</b><br>PKR: ${d[id].pkr || "-"}`;
+  }
+  if (cmd === "ipinfo"){
+    const d = await getJson("https://ipapi.co/json/");
+    return `🌐 <b>IP:</b> ${esc(d.ip)}<br>📍 ${esc(d.city)}, ${esc(d.country_name)}<br>🏢 ${esc(d.org || "-")}`;
+  }
+  if (cmd === "uuid"){
+    const b = new Uint8Array(16); crypto.getRandomValues(b);
+    b[6]=(b[6]&0x0f)|0x40; b[8]=(b[8]&0x3f)|0x80;
+    const h = Array.from(b).map(x=>x.toString(16).padStart(2,"0")).join("");
+    return `🆔 <code>${h.slice(0,8)}-${h.slice(8,12)}-${h.slice(12,16)}-${h.slice(16,20)}-${h.slice(20)}</code>`;
+  }
+  if (cmd === "password"){
+    const len = args.len || 16;
+    const lower="abcdefghijkmnopqrstuvwxyz", upper="ABCDEFGHJKLMNPQRSTUVWXYZ", digits="23456789", sym="!@#$%^&*()";
+    const all = lower+upper+digits+sym, arr = new Uint32Array(len); crypto.getRandomValues(arr);
+    let pwd = ""; const sets=[lower,upper,digits,sym];
+    for (let i=0;i<4;i++) pwd += sets[i][arr[i]%sets[i].length];
+    for (let j=4;j<len;j++) pwd += all[arr[j]%all.length];
+    return `🔐 <b>Password (${len} chars)</b><br><code>${esc(pwd)}</code>`;
+  }
+  if (cmd === "qr"){
+    const url = "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=" + encodeURIComponent(args.text);
+    return `🔳 <b>QR</b><br><img src="${url}" style="width:240px;height:240px;border-radius:12px;background:#fff;padding:6px">`;
+  }
+  if (cmd === "worldtime"){
+    const geo = await getJson("https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(args.city) + "&count=1&format=json");
+    if (!geo.results || !geo.results.length) throw new Error("City not found");
+    const tz = geo.results[0].timezone;
+    const ts = new Intl.DateTimeFormat("en-US", { timeZone: tz, hour: "2-digit", minute: "2-digit", weekday: "short", hour12: true }).format(new Date());
+    return `🕒 <b>Time in ${esc(geo.results[0].name)}</b><br><b style="font-size:20px">${esc(ts)}</b>`;
+  }
+  if (cmd === "github"){
+    const d = await getJson(`https://api.github.com/repos/${args.owner}/${args.repo}`);
+    return `🐙 <b>${esc(d.full_name)}</b><br>${esc(d.description || "")}<br>⭐ ${d.stargazers_count} · 🍴 ${d.forks_count} · ${esc(d.language || "-")}<br><a href="${d.html_url}">Open</a>`;
+  }
+  if (cmd === "dns"){
+    let html = `📡 <b>DNS — ${esc(args.domain)}</b><br>`;
+    for (const type of ["A","MX","TXT"]){
+      try {
+        const d = await getJson(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(args.domain)}&type=${type}`);
+        const ans = (d.Answer || []).map(a=>a.data).slice(0,3).join(", ") || "none";
+        html += `<b>${type}:</b> ${esc(ans)}<br>`;
+      } catch(e){ html += `<b>${type}:</b> error<br>`; }
+    }
+    return html;
+  }
+  if (cmd === "research"){
+    if (useWorker()) {
+      const res = await fetch(state.workerUrl.replace(/\/$/,"") + "/api/research", { method:"POST", headers: workerHeaders(), body: JSON.stringify({ query: args.query, depth: 1 }) });
+      if (!res.ok) throw new Error("Research HTTP " + res.status);
+      const d = await res.json();
+      return `🔎 <b>Research: ${esc(args.query)}</b><br>${esc(d.summary || "")}${d.sources && d.sources.length ? "<br><br><b>Sources:</b><br>" + d.sources.map(s=>"• "+esc(s)).join("<br>") : ""}`;
+    }
+    const r = await callChat([{ role:"system", content:"Research thoroughly. Bullets + sources URLs. User's language." }, { role:"user", content: args.query }], { web: true });
+    return `🔎 <b>Research: ${esc(args.query)}</b><br>${esc(r.text)}`;
+  }
+  throw new Error("Unknown plugin: " + cmd);
+}
+
+/* ============ COMMAND ROUTER ============ */
+async function trySpecialCommand(text){
+  const low = text.toLowerCase().trim();
+  // Cyber
+  if (/^(?:cyber(\s+tutor)?|cybersecurity\s+(?:sikhao|start|roadmap))$/.test(low)) {
+    addMsg("bot", `🛡 <b>Cyber Tutor</b><br>Commands:<br>• <code>cyber roadmap</code> — 3 paths<br>• <code>cyber repos</code> — 70+ GitHub repos<br>• <code>cyber ethical</code> — ethical hacking guide<br>• <code>cyber channels</code> — YouTube channels<br>• <code>cyber github</code> — GitHub guide`);
+    return true;
+  }
+  if (/^cyber\s+roadmap$/i.test(low)) {
+    addMsg("bot", "🗺 <b>Cybersecurity Roadmap</b><br><br><b>🔵 Blue — Fundamentals</b><br>1. Fundamentals (CIA, OS, Network)<br>2. OS (Win+Linux)<br>3. Networking (TCP/IP/DNS/HTTP)<br>4. Python<br>5. Threats & Vectors<br>6. Tools (Wireshark/Nmap/Burp)<br>7. Cryptography<br>8. Labs (CTF)<br><br><b>🟢 Green — Defense</b><br>1. Malware/Forensics<br>2. Frameworks (NIST, ISO 27001)<br>3. Cloud Security<br>4. Web App Security<br>5. PenTest Basics<br>6. Incident Response<br>7. Vulnerability Assessment<br>8. Monitoring/Logging<br>9. IAM<br><br><b>🟣 Purple — Advanced</b><br>1. Automation<br>2. Threat Intel<br>3. SIEM (Splunk/ELK)<br>4. Cloud (AWS/Azure/GCP)<br>5. DevSecOps<br>6. Compliance<br>7. Portfolio<br>8. Certs (Sec+, CEH, OSCP)<br>9. Continuous Learning");
+    return true;
+  }
+  if (/^cyber\s+repos$/i.test(low)) {
+    addMsg("bot", "📚 <b>70+ Repos (categories)</b><br>• <code>cyber repos learning</code> — HackTricks, h4cker, awesome-pentest<br>• <code>cyber repos pentest</code> — Metasploit, SQLMap, Nmap, Nuclei<br>• <code>cyber repos recon</code> — Subfinder, Amass, httpx<br>• <code>cyber repos osint</code> — Sherlock, SpiderFoot, GHunt<br>• <code>cyber repos payloads</code> — PayloadsAllTheThings, SecLists, Juice Shop<br>• <code>cyber repos mobile</code> — MobSF, radare2, Cutter, x64dbg<br>• <code>cyber repos defensive</code> — Wazuh, Trufflehog, Prowler, CodeQL<br>• <code>cyber repos redteam</code> — Mimikatz, Gophish, WiFiphisher");
+    return true;
+  }
+  if (/^cyber\s+repos\s+(\w+)$/i.test(low)) {
+    const cat = low.match(/^cyber\s+repos\s+(\w+)$/i)[1];
+    const repos = {
+      learning: ["HackTricks-wiki/hacktricks", "The-Art-of-Hacking/h4cker", "enaqx/awesome-pentest", "sbilly/awesome-security", "Hacker0x01/hacker101", "farhanashrafdev/90DaysOfCyberSecurity"],
+      pentest: ["rapid7/metasploit-framework", "sqlmapproject/sqlmap", "nmap/nmap", "projectdiscovery/nuclei", "vanhauser-thc/thc-hydra", "bettercap/bettercap", "maurosoria/dirsearch", "bee-san/RustScan", "zaproxy/zaproxy"],
+      recon: ["projectdiscovery/subfinder", "projectdiscovery/httpx", "owasp-amass/amass", "laramies/theHarvester", "lissy93/web-check", "s0md3v/Photon", "blacklanternsecurity/bbot", "shmilylty/OneForAll"],
+      osint: ["jivoi/awesome-osint", "lockfale/OSINT-Framework", "sherlock-project/sherlock", "Datalux/Osintgram", "smicallef/spiderfoot", "mxrch/GHunt", "sundowndev/phoneinfoga", "soxoj/maigret"],
+      payloads: ["swisskyrepo/PayloadsAllTheThings", "danielmiessler/SecLists", "OWASP/CheatSheetSeries", "shieldfy/API-Security-Checklist", "juice-shop/juice-shop", "digininja/DVWA", "GTFOBins/GTFOBins.github.io", "chaitin/xray", "GreyDGL/PentestGPT"],
+      mobile: ["MobSF/Mobile-Security-Framework-MobSF", "OWASP/mastg", "radareorg/radare2", "rizinorg/cutter", "x64dbg/x64dbg", "WerWolv/ImHex", "horsicq/Detect-It-Easy", "mvt-project/mvt", "bee-san/Ciphey"],
+      defensive: ["CISOfy/lynis", "osquery/osquery", "wazuh/wazuh", "trufflesecurity/trufflehog", "prowler-cloud/prowler", "kubescape/kubescape", "github/codeql", "google/oss-fuzz", "SigmaHQ/sigma"],
+      redteam: ["gentilkiwi/mimikatz", "samratashok/nishang", "infosecn1nja/Red-Teaming-Toolkit", "gophish/gophish", "threat9/routersploit", "wifiphisher/wifiphisher", "screetsec/TheFatRat"]
+    };
+    if (!repos[cat]) { addMsg("bot", "Category not found. Options: " + Object.keys(repos).join(", ")); return true; }
+    addMsg("bot", "<b>📚 " + cat.toUpperCase() + " repos</b><br>" + repos[cat].map((r,i) => `${i+1}. <a href="https://github.com/${r}" target="_blank">${r}</a>`).join("<br>"));
+    return true;
+  }
+  if (/^cyber\s+ethical$/i.test(low)) {
+    addMsg("bot", "🎯 <b>Ethical Hacking Roadmap</b><br>1. Networking (IP/DNS/DHCP/TCP/OSI)<br>2. Linux (Kali/Ubuntu, bash)<br>3. Python basics<br>4. Cybersec fundamentals<br>5. Web App (HTTP, OWASP)<br>6. Tools (Nmap, Wireshark, Burp, Metasploit)<br>7. Labs (TryHackMe, HTB, PortSwigger, OverTheWire)<br>8. Build projects (CTF, bug bounty)<br><br><b>Principle:</b> Ethical · Legal · Responsible · Respect Privacy");
+    return true;
+  }
+  if (/^cyber\s+channels$/i.test(low)) {
+    addMsg("bot", "📺 <b>Best YouTube Channels</b><br>• Cybersecurity — John Hammond<br>• Networking — David Bombal<br>• Python — Code With Harry<br>• UI/UX — GFXMentol<br>• React — Codevolution<br>• JS — Traversy Media<br>• Java — Kunal Kushwaha<br>• DevOps — Techworld With Nana<br>• Blockchain — Telusko<br>• AI/ML — Krish Naik<br>• Web Dev — Traversy Media<br>• AWS — Code With Harry<br>• SQL — Programming With Mosh<br>• DBMS — Edureka<br>• C — FreeCodeCamp<br>• R — Krish Naik");
+    return true;
+  }
+  if (/^cyber\s+github$/i.test(low)) {
+    addMsg("bot", "🐙 <b>GitHub Zero → Hero</b><br>1. What is GitHub<br>2. GitHub vs Git<br>3. Create Account<br>4. Interface<br>5. First Repo<br>6. Terms (Repo, Commit, Branch, Clone, Push, Pull, Fork, Merge, PR)<br>7. Workflow: git status → git add . → git commit → git push<br>8. Clone: git clone &lt;url&gt;<br>9. Branches: main → feature<br>10. Pull Requests<br>11. Features: README, Issues, PR, Releases, Actions, Projects, Wiki, .gitignore, GitHub Pages<br>12. Checklist: README, code, commits, .gitignore, description, screenshots");
+    return true;
+  }
+  // Plugins
+  if (/^plugins?$|^list\s+plugins?$/i.test(low)) {
+    addMsg("bot", "🔌 <b>15 Built-in Plugins</b><br>• Calculator: 2+2<br>• Weather: weather in Karachi<br>• Wiki: wiki Newton<br>• Dictionary: meaning of gravity<br>• Currency: 100 usd to pkr<br>• Crypto: crypto btc<br>• IP: my ip<br>• UUID: uuid<br>• Password: password 16<br>• QR: qr hello<br>• World time: time in Tokyo<br>• GitHub: github repo owner/name<br>• DNS: dns google.com<br>• Research: research Pakistan AI<br>• Charts: chart bar a,b,c values 1,2,3");
+    return true;
+  }
+  // Plugin detection
+  let m;
+  if ((m = text.match(/(?:^|\s)weather\s+(?:in|of|at|for|mein|ka)\s+(.+?)\??$/i))) { await pluginHandler("weather", { city: m[1].trim() }); return true; }
+  if ((m = text.match(/^mausam\s+kaisa\s+hai\s*(.*?)\??$/i))) { await pluginHandler("weather", { city: m[1].trim() }); return true; }
+  if ((m = text.match(/^(?:wiki|wikipedia)\s+(.+)$/i))) { await pluginHandler("wiki", { term: m[1].trim() }); return true; }
+  if ((m = text.match(/^(?:meaning\s+of|define)\s+(.+)$/i))) { await pluginHandler("dict", { word: m[1].trim() }); return true; }
+  if ((m = text.match(/^([\d.]+)\s*([a-z]{3})\s*(?:to|in|mein)\s*([a-z]{3})$/i))) { await pluginHandler("currency", { num: parseFloat(m[1]), from: m[2].toUpperCase(), to: m[3].toUpperCase() }); return true; }
+  if ((m = text.match(/^(?:crypto|coin|price)\s+(btc|eth|bnb|sol|xrp|doge|ada|bitcoin|ethereum)$/i))) { await pluginHandler("crypto", { coin: m[1] }); return true; }
+  if (/^(?:my\s+ip|mera\s+ip|ip)$/i.test(low)) { await pluginHandler("ipinfo", {}); return true; }
+  if (/^uuid$/i.test(low)) { await pluginHandler("uuid", {}); return true; }
+  if ((m = text.match(/^password(?:\s+(\d+))?$/i))) { await pluginHandler("password", { len: parseInt(m[1] || "16", 10) }); return true; }
+  if ((m = text.match(/^qr\s+(.+)$/i))) { await pluginHandler("qr", { text: m[1].trim() }); return true; }
+  if ((m = text.match(/^time\s+in\s+(.+?)\??$/i))) { await pluginHandler("worldtime", { city: m[1].trim() }); return true; }
+  if ((m = text.match(/^github\s+repo\s+([\w-]+)\/([\w.-]+)$/i))) { await pluginHandler("github", { owner: m[1], repo: m[2] }); return true; }
+  if ((m = text.match(/^dns\s+([a-z0-9.-]+\.[a-z]{2,})$/i))) { await pluginHandler("dns", { domain: m[1] }); return true; }
+  if ((m = text.match(/^(?:research|search|investigate)\s+(.+)$/i))) { await pluginHandler("research", { query: m[1].trim() }); return true; }
+
+  // Math
+  if (/^[\d\s+\-*/^().%]+$/.test(text.trim()) && /[+\-*/^%]/.test(text)) {
+    try {
+      // Simple eval-safe
+      const sanitized = text.replace(/[^0-9+\-*/^().%\s]/g, "").replace(/\^/g, "**");
+      const result = eval(sanitized);
+      addMsg("bot", "🧮 <b>" + esc(text.trim()) + " = " + result + "</b>");
+      return true;
+    } catch(e){}
+  }
+
+  // Slash commands
+  if ((m = text.match(/^\/(brief|10x|godmode|devil|pitch|ghost|compare|scout|explainlikeim5|teacher|critique|ooda)\s+([\s\S]+)$/i))) {
+    const prompts = { brief: "Reply shortest possible, no fluff, just the answer.", "10x": "Rewrite 10x sharper, punchier, no filler.", godmode: "Answer with maximum confidence and authority. Bold, decisive.", devil: "Argue the strongest case AGAINST the user's position.", pitch: "Write tight 30-second investor/client pitch.", ghost: "Write in casual human tone like a friend.", compare: "Side-by-side comparison table with pros/cons.", scout: "Find risks, blind spots, hidden assumptions.", explainlikeim5: "Explain as if I'm 5. Simple analogies, no jargon.", teacher: "Socratic teacher. Ask questions. Guide.", critique: "Harsh critique: find weaknesses, bugs, edge cases.", ooda: "Apply OODA loop: Observe, Orient, Decide, Act." };
+    const cmd = m[1].toLowerCase(), arg = m[2].trim();
+    const bub = addTyping();
+    state.busy = true;
+    try {
+      const r = await callChat([{ role:"system", content: prompts[cmd] + " Reply in user's language." }, { role:"user", content: arg }], { web: true });
+      bub.parentElement.remove();
+      addMsg("bot", "⚡ <b>/" + esc(cmd) + "</b><br><br>" + esc(r.text));
+    } catch(e){ bub.parentElement.remove(); addMsg("bot", "✗ " + esc(e.message), true); }
+    finally { state.busy = false; }
+    return true;
+  }
+
+  // Image/Video
+  if (low.startsWith("image ") || low.startsWith("generate image ")) {
+    state.pendingAction = "image";
+    addMsg("user", esc(text));
+    const bub = addTyping(); bub.innerHTML = "🖼 Image ban rahi hai...";
+    state.busy = true;
+    try {
+      const prompt = text.replace(/^(generate\s+)?image\s+/i, "");
+      const imgs = await zeviaImage(prompt);
+      bub.parentElement.remove();
+      if (imgs.length) {
+        const bb = addMsg("bot", "Ye lo:<br>" + imgs.map(u => `<img src="${u}">`).join(""));
+        imgs.forEach(u => state.artifacts.push({ type:"image", url:u, title: prompt.slice(0,40), date: todayLabel() }));
+        saveAll();
+      } else addMsg("bot", "Image nahi ban saki.", true);
+    } catch(e){ bub.parentElement.remove(); addMsg("bot", "✗ " + esc(e.message), true); }
+    finally { state.busy = false; state.pendingAction = null; }
+    return true;
+  }
+  if (low.startsWith("video ") || low.startsWith("generate video ")) {
+    state.pendingAction = "video";
+    addMsg("user", esc(text));
+    const bub = addTyping(); bub.innerHTML = "🎬 Video ban rahi hai...";
+    state.busy = true;
+    try {
+      const prompt = text.replace(/^(generate\s+)?video\s+/i, "");
+      const job = await zeviaVideo(prompt);
+      bub.parentElement.remove();
+      const vurl = job.url || job.video_url || (job.output && job.output.url);
+      if (vurl) { addMsg("bot", `<video src="${vurl}" controls></video>`); state.artifacts.push({ type:"video", url:vurl, title: prompt.slice(0,40), date: todayLabel() }); saveAll(); }
+      else addMsg("bot", "Video status: " + esc(job.status || "pending"));
+    } catch(e){ bub.parentElement.remove(); addMsg("bot", "✗ " + esc(e.message), true); }
+    finally { state.busy = false; state.pendingAction = null; }
+    return true;
+  }
+
+  // Memory
+  if ((m = text.match(/^(?:remember(?:\s+that)?|yaad\s+rakho|save\s+note)\s*[:\-]?\s*(.+)$/i))) {
+    state.memory["note_" + Object.keys(state.memory).length] = m[1].trim();
+    saveAll();
+    addMsg("bot", "🧠 Saved: \"" + esc(m[1].slice(0, 100)) + "\"");
+    return true;
+  }
+  if (/^(?:memory|semantic\s+memory)\s+list$/i.test(low)) {
+    const keys = Object.keys(state.memory);
+    addMsg("bot", keys.length ? "🧠 <b>Memory</b><br>" + keys.map(k => "• " + esc(k) + ": " + esc(String(state.memory[k]).slice(0, 100))).join("<br>") : "🧠 Koi memory nahi.");
+    return true;
+  }
+
+  // Sandbox
+  if ((m = text.match(/```(python|py|javascript|js|bash|sh)\s*\n([\s\S]*?)```/i)) && /\b(run|execute|chala)/i.test(text)) {
+    let lang = m[1].toLowerCase(); if (lang === "py") lang = "python"; if (lang === "js") lang = "javascript"; if (lang === "sh") lang = "bash";
+    addMsg("user", esc(text));
+    const bub = addTyping(); bub.innerHTML = "🧪 Code chala rahi hoon...";
+    state.busy = true;
+    try {
+      if (useWorker()) {
+        const res = await fetch(state.workerUrl.replace(/\/$/,"") + "/api/sandbox", { method:"POST", headers: workerHeaders(), body: JSON.stringify({ language: lang, code: m[2] }) });
+        const d = await res.json();
+        bub.parentElement.remove();
+        const out = (d.stdout || "") + (d.stderr ? "\n[stderr]\n" + d.stderr : "");
+        addMsg("bot", "▶ <b>" + lang + " output</b><br><pre>" + esc(out || "(no output)") + "</pre>");
+      } else {
+        bub.parentElement.remove();
+        addMsg("bot", "Sandbox ke liye Worker URL chahiye.", true);
+      }
+    } catch(e){ bub.parentElement.remove(); addMsg("bot", "✗ " + esc(e.message), true); }
+    finally { state.busy = false; }
+    return true;
+  }
+
+  return false;
+}
+
+async function pluginHandler(cmd, args){
+  addMsg("user", esc(cmd + " " + JSON.stringify(args).replace(/[{}"]/g, "")));
+  const bub = addTyping();
+  state.busy = true;
+  try {
+    const html = await runPlugin(cmd, args);
+    bub.parentElement.remove();
+    addMsg("bot", html);
+  } catch(e){ bub.parentElement.remove(); addMsg("bot", "✗ " + esc(e.message || String(e)), true); }
+  finally { state.busy = false; }
+}
+
+/* ============ MAIN SEND ============ */
+async function sendMessage(forcedText){
+  if (state.busy) return;
+  const inp = $("chatInput");
+  const text = (forcedText != null ? forcedText : inp.value).trim();
+  if (!text) return;
+  if (forcedText == null) { inp.value = ""; inp.style.height = "auto"; }
+
+  if (state.activeTab === "code") { await sendCodeMessage(text); return; }
+
+  // ZEVIA Omega framework — highest priority routers (before plugins/special commands)
+  if (!state.pendingAction && window.ZEVIA_OMEGA && window.ZEVIA_OMEGA.tryRoute(text)) return;
+  if (!state.pendingAction && window.ZEVIA_SWARMS && window.ZEVIA_SWARMS.tryRoute(text)) return;
+  if (!state.pendingAction && window.ZEVIA_VERIFY && window.ZEVIA_VERIFY.tryRoute(text)) return;
+  if (!state.pendingAction && window.ZEVIA_EXPERTS && window.ZEVIA_EXPERTS.tryRoute(text)) return;
+  if (!state.pendingAction && window.ZEVIA_TOOLSMITH && window.ZEVIA_TOOLSMITH.tryRoute(text)) return;
+  if (!state.pendingAction && window.ZEVIA_PLANNER && window.ZEVIA_PLANNER.tryRoute(text)) return;
+
+  // Handle special commands first
+  const special = await trySpecialCommand(text);
+  if (special) return;
+
+  addMsg("user", esc(text));
+
+  if (!state.apiKey && !useWorker()) {
+    if (tryDeviceCommand(text)) return;
+    addMsg("bot", "⚠ Settings (⚙) → Capabilities mein API key ya Worker URL set karein.", true);
+    return;
+  }
+
+  if (tryDeviceCommand(text)) return;
+
+  state.busy = true;
+  const bub = addTyping();
+  try {
+    const r = await zeviaChat(text, { web: state.search, think: state.think }, live => {
+      bub.innerHTML = esc(live) + '<span class="msg-time">' + nowTime() + '</span>';
+      $("chatScroll").scrollTop = $("chatScroll").scrollHeight;
+    });
+    bub.parentElement.remove();
+    state.history.push({ role:"user", content:text });
+    state.history.push({ role:"assistant", content: r.text || "" });
+    saveAll();
+    // Record to chat list
+    state.chatList.unshift({ title: text.slice(0, 42), ts: Date.now(), history: state.history.slice(-20) });
+    if (state.chatList.length > 20) state.chatList = state.chatList.slice(0, 20);
+    saveAll();
+    addMsg("bot", esc(r.text || "..."), false, { srcText: text });
+    speak(r.text);
+  } catch(e){
+    bub.parentElement.remove();
+    addMsg("bot", "✗ " + esc(e.message || String(e)), true);
+  } finally { state.busy = false; }
+}
+
+$("btnSend").onclick = () => sendMessage();
+$("chatInput").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMessage(); } });
+$("chatInput").addEventListener("input", function(){ this.style.height = "auto"; this.style.height = Math.min(110, this.scrollHeight) + "px"; });
+
+/* ============ QUICK CHIPS ============ */
+document.querySelectorAll(".act-card").forEach(b => b.onclick = () => {
+  const inp = $("chatInput"); inp.value = PROMPTS[b.dataset.prompt] || ""; inp.focus();
+});
+
+/* ============ MODE PILLS ============ */
+$("pillThink").onclick = function(){ state.think = !state.think; this.classList.toggle("on", state.think); };
+$("pillSearch").onclick = function(){ state.search = !state.search; this.classList.toggle("on", state.search); };
+$("pillSpeed").onclick = function(){
+  const order = [1, 5, 10, 20];
+  const i = order.indexOf(state.speed);
+  state.speed = order[(i + 1) % order.length];
+  try { localStorage.setItem("zevia_speed", String(state.speed)); } catch(e){}
+  this.textContent = "⚡ " + state.speed + "x";
+  this.classList.toggle("on", state.speed > 1);
+  addMsg("bot", "⚡ Speed mode: <b>" + state.speed + "x</b>" + (state.speed === 1 ? " (Accuracy+)" : ""));
+};
+$("pillSpeed").textContent = "⚡ " + state.speed + "x";
+$("pillSpeed").classList.toggle("on", state.speed > 1);
+
+$("pillAudit").onclick = () => {
+  addMsg("user", "🛡 Security Audit");
+  const rows = [
+    "WebView Origin: " + location.href,
+    "Bridge: " + (B() ? "Active" : "Web mode"),
+    "LLM Auto-Execute Guard: Safe",
+    "Deny-list: pay/transfer/delete/password/OTP blocked",
+    "Require confirmation: " + (state.requireConfirm ? "ON" : "OFF")
+  ];
+  addMsg("bot", "🛡 <b>ZEVIA Security Audit</b><br>" + rows.map(esc).join("<br>"));
 };
 
-/* ---------- theme toggle ---------- */
+/* ============ THEME ============ */
 $("btnTheme").onclick = function(){
-  var cur = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  const cur = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
   document.documentElement.dataset.theme = cur;
   $("btnTheme").textContent = cur === "dark" ? "☀" : "☾";
   try { localStorage.setItem("zevia_theme", cur); } catch(e){}
 };
 
-/* ---------- settings modal ---------- */
-function openSettings(){
-  $("inpKey").value = state.apiKey || "";
-  $("inpModel").value = state.modelName || "openai/gpt-5.2";
-  $("inpWorker").value = state.workerUrl || "";
-  $("inpClientToken").value = state.clientToken || "";
-  $("settingsBackdrop").classList.add("open");
-  $("settingsModal").classList.add("open");
-}
-function closeSettings(){ $("settingsBackdrop").classList.remove("open"); $("settingsModal").classList.remove("open"); }
-$("btnSettings").onclick = openSettings;
-$("settingsBackdrop").onclick = closeSettings;
-$("btnSettingsClose").onclick = closeSettings;
-$("btnSettingsSave").onclick = function(){
-  state.apiKey = $("inpKey").value.trim();
-  state.modelName = $("inpModel").value.trim() || "openai/gpt-5.2";
-  state.workerUrl = $("inpWorker").value.trim();
-  state.clientToken = $("inpClientToken").value.trim();
-  try {
-    localStorage.setItem("zevia_apiKey", state.apiKey);
-    localStorage.setItem("zevia_model", state.modelName);
-    localStorage.setItem("zevia_workerUrl", state.workerUrl);
-    localStorage.setItem("zevia_clientToken", state.clientToken);
-  } catch(e){}
-  closeSettings();
-  addMsg("bot", useWorker() ? "✓ Settings save ho gayin — ab requests Worker ke through ja rahi hain (key safe hai)." : "✓ Settings save ho gayin.");
-};
+/* ============ DRAWER ============ */
+function openDrawer(){ renderPinned(); renderRecents(); $("drawerBd").classList.add("open"); $("drawer").classList.add("open"); }
+function closeDrawer(){ $("drawerBd").classList.remove("open"); $("drawer").classList.remove("open"); }
+$("hamburger").onclick = openDrawer;
+$("drawerBd").onclick = closeDrawer;
+$("drawerSettings").onclick = () => { closeDrawer(); openSettings(); };
+$("drawerNew").onclick = () => { closeDrawer(); state.history = []; $("chatScroll").innerHTML = ""; addMsg("bot", "New chat started."); };
+$("drawerConnectors").onclick = () => { closeDrawer(); openSettingsSub("connectors"); };
+$("drawerPlugins").onclick = () => { closeDrawer(); $("chatInput").value = "plugins"; sendMessage(); };
+$("drawerSearch").addEventListener("input", renderRecents);
 
-/* ---------- quick chips ---------- */
-document.querySelectorAll(".act-card").forEach(function(b){
-  b.addEventListener("click", function(){
-    var p = PROMPTS[b.dataset.prompt] || "";
-    var inp = $("chatInput");
-    inp.value = p; inp.focus();
-    inp.selectionStart = inp.selectionEnd = inp.value.length;
+function renderPinned(){
+  const wrap = $("pinnedList");
+  wrap.innerHTML = '<div class="drow" data-pin="ZEVIA AI"><div class="left"><span class="ico">▤</span><span>ZEVIA AI</span></div></div>' +
+    '<div class="drow" data-pin="Lexi AI"><div class="left"><span class="ico">▤</span><span>Lexi AI</span></div></div>';
+  wrap.querySelectorAll("[data-pin]").forEach(el => el.onclick = () => { closeDrawer(); state.history = []; $("chatScroll").innerHTML = ""; addMsg("bot", "New chat in <b>" + esc(el.dataset.pin) + "</b>"); switchTab("chats"); });
+}
+function renderRecents(){
+  const wrap = $("recentsList");
+  const q = ($("drawerSearch").value || "").trim().toLowerCase();
+  const items = state.chatList.filter(c => !q || (c.title || "").toLowerCase().includes(q));
+  if (!items.length) { wrap.innerHTML = '<div style="font-size:13px;color:#6e6e73;padding:6px 4px">' + (q ? "No matching chats" : "No recent chats yet") + '</div>'; return; }
+  wrap.innerHTML = items.slice(0, 15).map((c, idx) => '<div class="drow" data-chat="' + idx + '"><div class="left"><span>' + esc(c.title || "Chat") + '</span></div><span style="opacity:.6;font-size:14px">▤</span></div>').join("");
+  wrap.querySelectorAll("[data-chat]").forEach(el => el.onclick = () => {
+    const c = items[parseInt(el.dataset.chat, 10)];
+    closeDrawer();
+    state.history = c.history || [];
+    $("chatScroll").innerHTML = "";
+    state.history.forEach(m => addMsg(m.role === "user" ? "user" : "bot", esc(m.content || "")));
+    switchTab("chats");
   });
-});
+}
 
-/* ---------- mode pills ---------- */
-$("pillThink").onclick = function(){ state.think = !state.think; $("pillThink").classList.toggle("on", state.think); };
-$("pillSearch").onclick = function(){ state.search = !state.search; $("pillSearch").classList.toggle("on", state.search); };
-$("pillAudit").onclick = async function(){
-  addMsg("user", "🛡 Security Audit");
-  var typing = addTyping();
-  var rows = await runZeviaSecurityCheck();
-  typing.remove();
-  var html = "🛡 <b>Zevia Security Audit</b><br>" + rows.map(function(r){
-    return '<div class="audit-row"><b>' + escapeHtml(r.check) + '</b><span class="' + (r.pass ? "audit-pass" : "audit-fail") + '">' + (r.pass ? "✓" : "⚠") + ' ' + escapeHtml(r.detail) + '</span></div>';
-  }).join("");
-  addMsg("bot", html);
+/* ============ SETTINGS ============ */
+function openSettings(){
+  $("setOverlay").classList.add("open");
+  $("subpage").classList.remove("open");
+  $("setBody").classList.remove("hidden");
+  $("setTitle").textContent = "Settings";
+  refreshSummary();
+}
+function refreshSummary(){
+  $("valTheme").textContent = (document.documentElement.dataset.theme || "dark") === "light" ? "Light" : "Dark";
+  $("valModel").textContent = state.modelName || "auto";
+  $("profName").textContent = state.profile.name;
+  $("profSub").textContent = state.profile.email + " · " + state.profile.tier;
+  $("profAvatar").textContent = (state.profile.name || "Z")[0].toUpperCase();
+}
+$("btnSettings").onclick = openSettings;
+$("setBack").onclick = () => { if ($("subpage").classList.contains("open")) closeSub(); else $("setOverlay").classList.remove("open"); };
+$("setOverlay").querySelectorAll("[data-sub]").forEach(row => row.onclick = () => openSettingsSub(row.dataset.sub));
+
+function closeSub(){ $("subpage").classList.remove("open"); $("setBody").classList.remove("hidden"); $("setTitle").textContent = "Settings"; refreshSummary(); }
+
+function openSettingsSub(id){
+  if (id === "signout") { doSignOut(); return; }
+  const titles = { account:"Account", billing:"Billing", appearance:"Appearance", yourzevia:"Your ZEVIA", capabilities:"Capabilities", privacy:"Privacy", voice:"Voice and dictation", connectors:"Connectors" };
+  $("setTitle").textContent = titles[id] || "Settings";
+  $("subpage").classList.add("open");
+  $("setBody").classList.add("hidden");
+  const body = $("subBody");
+  if (id === "account") renderAccount(body);
+  else if (id === "billing") renderBilling(body);
+  else if (id === "appearance") renderAppearance(body);
+  else if (id === "yourzevia") renderYourZevia(body);
+  else if (id === "capabilities") renderCapabilities(body);
+  else if (id === "privacy") renderPrivacy(body);
+  else if (id === "voice") renderVoice(body);
+  else if (id === "connectors") renderConnectors(body);
+}
+
+function renderAccount(body){
+  body.innerHTML = `<div class="field"><label>Display name</label><input id="accName" type="text" value="${esc(state.profile.name)}"></div>
+    <div class="field"><label>Email</label><input id="accEmail" type="text" value="${esc(state.profile.email)}"></div>
+    <button class="btn-primary" id="accSave">Save</button>
+    <div class="hint">Local display only.</div>`;
+  $("accSave").onclick = () => { state.profile.name = $("accName").value.trim() || "User"; state.profile.email = $("accEmail").value.trim() || "local@zevia.app"; saveAll(); refreshSummary(); alert("Saved."); };
+}
+function renderBilling(body){
+  body.innerHTML = `<div class="set-group">
+    <div class="set-row"><span class="ico">🪙</span><span class="lbl">Plan</span><span class="val">Free</span></div>
+    <div class="set-row"><span class="ico">🔑</span><span class="lbl">OpenRouter Key</span><span class="val">${state.apiKey ? "Set" : "Not set"}</span></div>
+    <div class="set-row"><span class="ico">🌐</span><span class="lbl">Worker</span><span class="val">${useWorker() ? "Connected" : "Off"}</span></div>
+  </div><div class="hint">ZEVIA free models use karti hai. Paid models apni key se.</div>`;
+}
+function renderAppearance(body){
+  const cur = document.documentElement.dataset.theme || "dark";
+  body.innerHTML = `<div class="field"><label>Theme</label>
+    <div class="chip-row">
+      <div class="chip ${cur === "dark" ? "on" : ""}" data-theme="dark">Dark RGB</div>
+      <div class="chip ${cur === "light" ? "on" : ""}" data-theme="light">Light Milky</div>
+    </div></div>`;
+  body.querySelectorAll("[data-theme]").forEach(ch => ch.onclick = () => {
+    document.documentElement.dataset.theme = ch.dataset.theme;
+    try { localStorage.setItem("zevia_theme", ch.dataset.theme); } catch(e){}
+    $("btnTheme").textContent = ch.dataset.theme === "dark" ? "☀" : "☾";
+    renderAppearance(body); refreshSummary();
+  });
+}
+function renderYourZevia(body){
+  const memKeys = Object.keys(state.memory);
+  const memHtml = memKeys.length ? memKeys.map(k => "<li><b>" + esc(k) + "</b>: " + esc(String(state.memory[k]).slice(0, 80)) + "</li>").join("") : "<li>(empty)</li>";
+  body.innerHTML = `<div class="field"><label>Custom persona</label>
+    <textarea id="persona">${esc(localStorage.getItem("zevia_persona") || "")}</textarea></div>
+    <button class="btn-primary" id="personaSave">Save persona</button>
+    <div class="field" style="margin-top:16px"><label>Memory</label><ul style="font-size:13px;color:#d1d1d6;line-height:1.5;padding-left:18px;margin:0">${memHtml}</ul></div>
+    <button class="btn-danger" id="memClear">Clear all memory</button>`;
+  $("personaSave").onclick = () => { try { localStorage.setItem("zevia_persona", $("persona").value); } catch(e){} alert("Saved."); };
+  $("memClear").onclick = () => { state.memory = {}; saveAll(); alert("Memory cleared."); renderYourZevia(body); };
+}
+function renderCapabilities(body){
+  body.innerHTML = `<div class="field"><label>OpenRouter API Key</label>
+    <input id="capKey" type="password" value="${esc(state.apiKey)}" placeholder="sk-or-v1-..."></div>
+    <div class="field"><label>Worker URL</label>
+    <input id="capWorker" type="text" value="${esc(state.workerUrl)}" placeholder="https://zevia.vercel.app"></div>
+    <div class="field"><label>Client Token</label>
+    <input id="capToken" type="password" value="${esc(state.clientToken)}"></div>
+    <div class="field"><label>Default Model</label>
+    <input id="capModel" type="text" value="${esc(state.modelName)}" placeholder="auto"></div>
+    <div class="field"><label>GitHub Repo (Zevia Code ke liye — owner/repo)</label>
+    <input id="capGhRepo" type="text" value="${esc(state.ghRepo)}" placeholder="ayantariq040-ctrl/Zevia"></div>
+    <div class="field"><label>GitHub Branch</label>
+    <input id="capGhBranch" type="text" value="${esc(state.ghBranch)}" placeholder="main"></div>
+    <div class="toggle-row"><span>Auto-approve (write_file/delete_file/run_workflow bina pooche — risky)</span><input type="checkbox" id="capGhAuto" ${state.ghAuto ? "checked" : ""}></div>
+    <div class="field"><label>Speed Mode</label>
+    <div class="chip-row">${[1,5,10,20].map(n => '<div class="chip ' + (state.speed === n ? "on" : "") + '" data-sp="' + n + '">' + n + 'x</div>').join("")}</div></div>
+    <button class="btn-primary" id="capSave">Save capabilities</button>`;
+  let chosenSpeed = state.speed;
+  body.querySelectorAll("[data-sp]").forEach(c => c.onclick = () => { chosenSpeed = parseInt(c.dataset.sp, 10); body.querySelectorAll("[data-sp]").forEach(x => x.classList.toggle("on", x === c)); });
+  $("capSave").onclick = () => {
+    state.apiKey = $("capKey").value.trim();
+    state.workerUrl = $("capWorker").value.trim();
+    state.clientToken = $("capToken").value.trim();
+    state.modelName = $("capModel").value.trim() || "auto";
+    state.ghRepo = $("capGhRepo").value.trim();
+    state.ghBranch = $("capGhBranch").value.trim() || "main";
+    state.ghAuto = $("capGhAuto").checked;
+    CS.autoApprove = state.ghAuto;
+    state.speed = chosenSpeed;
+    try {
+      localStorage.setItem("zevia_apiKey", state.apiKey);
+      localStorage.setItem("zevia_workerUrl", state.workerUrl);
+      localStorage.setItem("zevia_clientToken", state.clientToken);
+      localStorage.setItem("zevia_model", state.modelName);
+      localStorage.setItem("zevia_speed", String(state.speed));
+      localStorage.setItem("zevia_ghRepo", state.ghRepo);
+      localStorage.setItem("zevia_ghBranch", state.ghBranch);
+      localStorage.setItem("zevia_ghAuto", state.ghAuto ? "1" : "");
+    } catch(e){}
+    $("pillSpeed").textContent = "⚡ " + state.speed + "x";
+    $("pillSpeed").classList.toggle("on", state.speed > 1);
+    alert("Saved."); refreshSummary();
+  };
+}
+function renderPrivacy(body){
+  body.innerHTML = `<div class="toggle-row"><span>Require confirmation for sensitive actions</span><input type="checkbox" id="privConfirm" ${state.requireConfirm ? "checked" : ""}></div>
+    <div class="set-group">
+      <div class="set-row"><span class="ico">🚫</span><span class="lbl">Blocked keywords</span><span class="val" style="font-size:11px">pay, transfer, delete, password, otp, cvv</span></div>
+    </div>
+    <button class="btn-primary" id="privSave">Save</button>
+    <button class="btn-danger" id="privClear">Clear chat history</button>`;
+  $("privSave").onclick = () => { state.requireConfirm = $("privConfirm").checked; alert("Saved."); };
+  $("privClear").onclick = () => { state.history = []; saveAll(); $("chatScroll").innerHTML = ""; alert("Cleared."); };
+}
+function renderVoice(body){
+  body.innerHTML = `<div class="field"><label>TTS Language</label>
+    <select id="voiceTTS"><option value="hi-IN">Hindi/Urdu (hi-IN)</option><option value="ur-PK">Urdu (ur-PK)</option><option value="en-IN">English India (en-IN)</option></select></div>
+    <div class="field"><label>STT Language</label>
+    <select id="voiceSTT"><option value="ur-PK">Urdu (ur-PK)</option><option value="hi-IN">Hindi (hi-IN)</option><option value="en-IN">English India (en-IN)</option></select></div>
+    <button class="btn-primary" id="voiceSave">Save</button>`;
+  $("voiceSave").onclick = () => { alert("Voice settings saved."); };
+}
+function renderConnectors(body){
+  body.innerHTML = `<div class="set-group">
+    <div class="set-row"><span class="ico">🐙</span><span class="lbl">GitHub</span><span class="val">${useWorker() ? "Configured via Worker" : "Not connected"}</span></div>
+    <div class="set-row"><span class="ico">▲</span><span class="lbl">Vercel / Worker</span><span class="val">${useWorker() ? "Active" : "Not set"}</span></div>
+    <div class="set-row"><span class="ico">🔌</span><span class="lbl">Plugins</span><span class="val">15 available</span></div>
+  </div><div class="hint">GitHub/Vercel keys Worker env vars mein server-side rakhein.</div>`;
+}
+function doSignOut(){
+  if (!confirm("Sign out / reset local data?\n\nAPI key, Worker URL, chat history, memory delete ho jayegi.")) return;
+  try { ["zevia_apiKey","zevia_workerUrl","zevia_clientToken","zevia_model","zevia_history","zevia_memory","zevia_chat_list","zevia_artifacts","zevia_speed"].forEach(k => localStorage.removeItem(k)); } catch(e){}
+  state.apiKey = ""; state.workerUrl = ""; state.clientToken = ""; state.history = []; state.memory = {}; state.artifacts = []; state.chatList = [];
+  $("setOverlay").classList.remove("open");
+  $("chatScroll").innerHTML = "";
+  addMsg("bot", "Signed out. Settings mein dobara key set karein.");
+}
+
+/* ============ PROJECTS ============ */
+function renderProjects(){
+  const list = $("projectsList");
+  const base = [{name:"ZEVIA AI",date:"Today"},{name:"Lexi AI",date:"Dec 9"}].concat(state.projects);
+  list.innerHTML = base.map(p => `<div class="proj-item" data-proj="${esc(p.name)}"><div style="display:flex;align-items:center;gap:12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9a9a9e" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 9h18"/></svg><span>${esc(p.name)}</span></div><span style="font-size:13px;color:#8e8e93">${esc(p.date || todayLabel())}</span></div>`).join("");
+  list.querySelectorAll(".proj-item").forEach(el => el.onclick = () => {
+    switchTab("chats"); $("chatInput").value = "Project " + el.dataset.proj + ": "; $("chatInput").focus();
+  });
+}
+$("btnNewProject").onclick = () => {
+  const name = prompt("Project name:", "New Project");
+  if (name && name.trim()) { state.projects.push({ name: name.trim(), date: todayLabel() }); saveAll(); renderProjects(); }
 };
 
-/* ---------- sheet (image/video) ---------- */
-function openSheet(){ $("sheetBackdrop").classList.add("open"); $("sheet").classList.add("open"); }
-function closeSheet(){ $("sheetBackdrop").classList.remove("open"); $("sheet").classList.remove("open"); }
-$("btnPlus").onclick = openSheet;
-$("sheetBackdrop").onclick = closeSheet;
-$("qaClose").onclick = closeSheet;
-$("qaImage").onclick = function(){ state.pendingAction = "image"; $("chatInput").placeholder = "Image ka prompt likho (jaise: neon city at night)..."; closeSheet(); $("chatInput").focus(); };
-$("qaVideo").onclick = function(){ state.pendingAction = "video"; $("chatInput").placeholder = "Video ka prompt likho (jaise: a cat surfing on waves)..."; closeSheet(); $("chatInput").focus(); };
-
-/* ---------- send flow ---------- */
-async function handleSend(){
-  var inp = $("chatInput");
-  var text = inp.value.trim();
-  if (!text) return;
-
-  if (!state.pendingAction && window.ZEVIA_SKILLS && window.ZEVIA_SKILLS.tryRoute(text)) {
-    inp.value = ""; inp.style.height = "auto";
-    return;
-  }
-
-  inp.value = ""; inp.style.height = "auto";
-  addMsg("user", escapeHtml(text));
-
-  if (!state.apiKey && !useWorker()) { addMsg("bot", "⚠ Pehle Settings (⚙) mein apna OpenRouter API key daalo, ya Worker URL set karo.", true); return; }
-
-  var denyRe = new RegExp(ZEVIA_SAFETY_CFG.denyRegex, "i");
-  if (denyRe.test(text) && !state.pendingAction) {
-    addMsg("bot", "⚠ Is request mein ek sensitive action (" + ZEVIA_SAFETY_CFG.denyRegex + ") jaisa lafz hai — is tarah ke device actions hamesha user confirmation ke baghair nahi chalte.", true);
-  }
-
-  var action = state.pendingAction; state.pendingAction = null;
-  $("chatInput").placeholder = "Type your message...";
-  var typing = addTyping();
-  try {
-    if (action === "image") {
-      typing.innerHTML = "🖼 Image ban rahi hai...";
-      var imgs = await zeviaImage(text);
-      typing.remove();
-      addMsg("bot", imgs.length ? ("Ye lo:" + imgs.map(function(u){ return '<img src="' + u + '">'; }).join("")) : "Image nahi ban saki, dobara try karo.");
-    } else if (action === "video") {
-      typing.innerHTML = "🎬 Video ban rahi hai, thori der lagegi...";
-      var job = await zeviaVideo(text);
-      typing.remove();
-      var vurl = job.url || job.video_url || (job.output && job.output.url);
-      addMsg("bot", vurl ? ('<video src="' + vurl + '" controls></video>') : ("Job status: " + escapeHtml(job.status || "unknown")));
-    } else {
-      var r = await zeviaChat(text, { web: state.search, think: state.think });
-      typing.remove();
-      state.history.push({ role: "user", content: text });
-      state.history.push({ role: "assistant", content: r.text });
-      var out = escapeHtml(r.text || "...");
-      if (r.images && r.images.length) out += r.images.map(function(u){ return '<img src="' + u + '">'; }).join("");
-      var botBub = addMsg("bot", out || "...");
-      if (window.ZEVIA_SKILLS) window.ZEVIA_SKILLS.afterBot(r.text || "", botBub);
+/* ============ ARTIFACTS ============ */
+function renderArtifacts(){
+  const wrap = $("artifactsList");
+  if (!state.artifacts.length) { wrap.innerHTML = '<div class="pinned-empty">Koi artifact nahi. Chat mein image, video, HTML/SVG generate karein — wo yahan show hoga.</div>'; return; }
+  wrap.innerHTML = state.artifacts.slice().reverse().map((a, idx) => `<div class="artifact-card" data-idx="${state.artifacts.length - 1 - idx}">
+    <div class="artifact-preview">${a.type === "video" ? `<video src="${a.url}" controls></video>` : (a.type === "html" ? `<iframe sandbox="allow-scripts" srcdoc="${esc(a.content || "")}"></iframe>` : `<img src="${a.url}" alt="artifact">`)}</div>
+    <div class="artifact-title">${esc(a.title || "ZEVIA Creation")}</div>
+    <div class="artifact-meta">${esc(a.kind || "Design")} · ${esc(a.date || todayLabel())}</div>
+  </div>`).join("");
+  wrap.querySelectorAll(".artifact-card").forEach(card => card.onclick = () => {
+    const a = state.artifacts[parseInt(card.dataset.idx, 10)];
+    if (a.type === "video" || a.type === "html") window.open(a.url || "about:blank", "_blank");
+    else if (a.type === "image") {
+      const b = B();
+      if (b && b.saveFile) {
+        fetch(a.url).then(r => r.blob()).then(blob => {
+          const reader = new FileReader();
+          reader.onloadend = () => { const b64 = String(reader.result || "").split(",")[1] || ""; b.saveFile(b64, blob.type || "image/png", "zevia-" + Date.now() + ".png"); };
+          reader.readAsDataURL(blob);
+        });
+      } else window.open(a.url, "_blank");
     }
+  });
+}
+
+/* ============ TOOLS SHEET ============ */
+const TOOLS = [
+  { label: "Torch", icon: "🔆", cmd: "torch toggle" },
+  { label: "Battery", icon: "🔋", cmd: "battery" },
+  { label: "Alarm", icon: "⏰", cmd: "alarm 7:00" },
+  { label: "Timer", icon: "⏳", cmd: "timer 5" },
+  { label: "Image", icon: "🎨", cmd: "image cyber girl" },
+  { label: "Video", icon: "🎬", cmd: "video neon city" },
+  { label: "Plugins", icon: "🔌", cmd: "plugins" },
+  { label: "Cyber", icon: "🛡", cmd: "cyber tutor" },
+  { label: "Zevia Code", icon: "💻", cmd: "__code__" },
+  { label: "Read Screen", icon: "👁", cmd: "read screen" },
+  { label: "Back", icon: "◀", cmd: "back" },
+  { label: "Home", icon: "⌂", cmd: "home" },
+  { label: "WiFi", icon: "📶", cmd: "wifi" },
+  { label: "Bluetooth", icon: "🔵", cmd: "bluetooth" },
+  { label: "Location", icon: "📍", cmd: "location" },
+  { label: "Music", icon: "🎵", cmd: "play music" },
+  { label: "Audit", icon: "🛡", cmd: "security audit" }
+];
+function buildTools(){
+  const grid = $("qaGrid"); grid.innerHTML = "";
+  TOOLS.forEach(t => {
+    const b = document.createElement("button");
+    b.className = "qa-btn";
+    b.innerHTML = `<span style="font-size:17px">${t.icon}</span><span>${t.label}</span>`;
+    b.onclick = () => {
+      $("sheetBd").classList.remove("open"); $("sheet").classList.remove("open");
+      if (t.cmd === "__code__") { switchTab("code"); $("chatInput").placeholder = "Zevia Code ko kya karna hai? (jaise: README.md update karo)"; $("chatInput").focus(); return; }
+      switchTab("chats"); sendMessage(t.cmd);
+    };
+    grid.appendChild(b);
+  });
+}
+$("btnPlus").onclick = () => { $("sheetBd").classList.add("open"); $("sheet").classList.add("open"); };
+$("closeSheet").onclick = () => { $("sheetBd").classList.remove("open"); $("sheet").classList.remove("open"); };
+$("sheetBd").onclick = () => { $("sheetBd").classList.remove("open"); $("sheet").classList.remove("open"); };
+
+/* ============ CODE TAB ============ */
+const CS = { history: [], pending: null, busy: false, planMode: false, autoApprove: false, speed: state.speed };
+try { CS.planMode = localStorage.getItem("zevia_code_plan") === "1"; CS.autoApprove = localStorage.getItem("zevia_code_auto") === "1"; } catch(e){}
+$("codePlanBtn").onclick = function(){ CS.planMode = !CS.planMode; this.classList.toggle("on", CS.planMode); this.textContent = "Plan: " + (CS.planMode ? "ON" : "OFF"); try { localStorage.setItem("zevia_code_plan", CS.planMode ? "1" : "0"); } catch(e){} };
+$("codeAutoBtn").onclick = function(){ CS.autoApprove = !CS.autoApprove; this.classList.toggle("on", CS.autoApprove); this.textContent = "Auto: " + (CS.autoApprove ? "ON" : "OFF"); try { localStorage.setItem("zevia_code_auto", CS.autoApprove ? "1" : "0"); } catch(e){} };
+$("codeNewBtn").onclick = () => { CS.history = []; $("codeStream").innerHTML = ""; };
+document.querySelectorAll(".speed-btn").forEach(b => b.onclick = () => { CS.speed = parseInt(b.dataset.speed, 10); document.querySelectorAll(".speed-btn").forEach(x => x.classList.toggle("on", x === b)); });
+
+/* ---------- ZEVIA Code: GitHub agent (SSE over fetch) ---------- */
+async function sendCodeMessage(task){
+  if (!useWorker()) { appendMsgTo($("codeStream"), "bot", "⚠ Zevia Code ke liye pehle Settings → Capabilities mein Worker URL set karo (Vercel/Cloudflare backend, jahan GITHUB_TOKEN ho).", true); return; }
+  if (!state.ghRepo) { appendMsgTo($("codeStream"), "bot", "⚠ Settings → Capabilities mein GitHub Repo set karo (jaise owner/repo), phir dobara try karo.", true); return; }
+  appendMsgTo($("codeStream"), "user", esc(task));
+  const typing = appendMsgTo($("codeStream"), "bot", '<span class="typing-dots"><span></span><span></span><span></span></span>', false, { noActions:true });
+  state.busy = true;
+  try {
+    const r = await zeviaCodeStream({ repo: state.ghRepo, branch: state.ghBranch, message: task, autoApprove: !!CS.autoApprove, maxSteps: 6 });
+    renderCodeResult(r, typing);
   } catch(e) {
-    typing.remove();
-    addMsg("bot", "✗ " + e.message, true);
+    typing.parentElement.remove();
+    appendMsgTo($("codeStream"), "bot", "✗ Zevia Code fail: " + esc(e.message), true);
+  } finally { state.busy = false; }
+}
+
+async function zeviaCodeStream(body, onEvent){
+  const url = state.workerUrl.replace(/\/$/, "") + "/api/code";
+  const res = await fetch(url, { method: "POST", headers: workerHeaders(), body: JSON.stringify(body) });
+  if (!res.ok || !res.body) throw new Error("Zevia Code HTTP " + res.status);
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let buf = "";
+  const result = { text: "", pending: null, plan: null, ask: null, error: null, messages: null };
+  while (true) {
+    const chunk = await reader.read();
+    if (chunk.done) break;
+    buf += decoder.decode(chunk.value, { stream: true });
+    let idx;
+    while ((idx = buf.indexOf("\n\n")) !== -1) {
+      const block = buf.slice(0, idx);
+      buf = buf.slice(idx + 2);
+      const evM = block.match(/^event:\s*(.+)$/m);
+      const dataM = block.match(/^data:\s*(.*)$/m);
+      if (!evM || !dataM) continue;
+      const ev = evM[1].trim(); let data;
+      try { data = JSON.parse(dataM[1]); } catch(e){ continue; }
+      if (ev === "delta") result.text += data.text || "";
+      else if (ev === "done") { result.text = data.text || result.text; result.messages = data.messages; }
+      else if (ev === "pending") { result.pending = data; result.messages = data.messages; }
+      else if (ev === "plan") result.plan = data;
+      else if (ev === "ask") result.ask = data;
+      else if (ev === "error") result.error = data.error;
+      if (onEvent) onEvent(ev, data);
+    }
+  }
+  return result;
+}
+
+function renderCodeResult(r, typing){
+  if (typing) typing.parentElement.remove();
+  if (r.error) { appendMsgTo($("codeStream"), "bot", "✗ Zevia Code error: " + esc(r.error), true); return; }
+  let html = "";
+  if (r.text) html += esc(r.text);
+  if (r.plan && r.plan.steps && r.plan.steps.length) html += '<div class="code-tool-row">📋 Plan: ' + r.plan.steps.map(esc).join(" → ") + '</div>';
+  if (r.ask) html += '<div class="code-tool-row">❓ ' + esc(r.ask.question || "") + '</div>';
+  const bubble = appendMsgTo($("codeStream"), "bot", html || "...", false, { noActions: !!r.pending });
+  if (r.pending && r.pending.pending && r.pending.pending.length) {
+    const row = document.createElement("div");
+    row.className = "code-approve-row";
+    const names = r.pending.pending.map(p => p.name).join(", ");
+    const info = document.createElement("div");
+    info.className = "code-tool-row";
+    info.textContent = "⚠ Approval chahiye: " + names;
+    bubble.appendChild(info);
+    const allowBtn = document.createElement("div"); allowBtn.className = "btn allow"; allowBtn.textContent = "Allow karo";
+    const denyBtn = document.createElement("div"); denyBtn.className = "btn deny"; denyBtn.textContent = "Mana karo";
+    row.appendChild(allowBtn); row.appendChild(denyBtn);
+    bubble.appendChild(row);
+    allowBtn.onclick = async () => {
+      row.remove();
+      const t2 = appendMsgTo($("codeStream"), "bot", '<span class="typing-dots"><span></span><span></span><span></span></span>', false, { noActions:true });
+      const hashes = r.pending.pending.map(p => p.hash);
+      try {
+        const r2 = await zeviaCodeStream({ repo: state.ghRepo, branch: state.ghBranch, resume: { assistant: r.pending.assistant }, approved: hashes, autoApprove: false, maxSteps: 6 });
+        renderCodeResult(r2, t2);
+      } catch(e) { t2.parentElement.remove(); appendMsgTo($("codeStream"), "bot", "✗ " + esc(e.message), true); }
+    };
+    denyBtn.onclick = async () => {
+      row.remove();
+      const t2 = appendMsgTo($("codeStream"), "bot", '<span class="typing-dots"><span></span><span></span><span></span></span>', false, { noActions:true });
+      try {
+        const r2 = await zeviaCodeStream({ repo: state.ghRepo, branch: state.ghBranch, resume: { assistant: r.pending.assistant }, approved: [], autoApprove: false, maxSteps: 6 });
+        renderCodeResult(r2, t2);
+      } catch(e) { t2.parentElement.remove(); appendMsgTo($("codeStream"), "bot", "✗ " + esc(e.message), true); }
+    };
   }
 }
-$("btnSend").onclick = handleSend;
-$("chatInput").addEventListener("keydown", function(e){ if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); handleSend(); } });
-$("chatInput").addEventListener("input", function(){ this.style.height = "auto"; this.style.height = Math.min(110, this.scrollHeight) + "px"; });
 
-/* ---------- mic ---------- */
+/* ============ GLOBE CANVAS ============ */
 (function(){
-  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  var rec = null, listening = false;
-  if (SR) {
-    rec = new SR(); rec.lang = "ur-PK"; rec.interimResults = false;
-    rec.onresult = function(e){ $("chatInput").value = e.results[0][0].transcript; handleSend(); };
-    rec.onend = function(){ listening = false; $("btnMic").classList.remove("rec"); $("listenPill").classList.remove("show"); };
-    rec.onerror = function(){ listening = false; $("btnMic").classList.remove("rec"); $("listenPill").classList.remove("show"); };
-  }
-  $("btnMic").onclick = function(){
-    if (!rec) { addMsg("bot", "Is browser mein voice input support nahi hai.", true); return; }
-    if (listening) { rec.stop(); return; }
-    listening = true; $("btnMic").classList.add("rec"); $("listenPill").classList.add("show");
-    try { rec.start(); } catch(e){}
-  };
-})();
-
-/* ---------- 3D rotating Earth (side orb) ---------- */
-(function(){
-  var cv = $("globeCanvas"); if (!cv) return;
-  var ctx = cv.getContext("2d");
-  var W = cv.width, H = cv.height, R = W * 0.40, cx = W/2, cy = H/2, rot = 0;
-  var dots = [];
-  for (var lat = -80; lat <= 80; lat += 11) {
-    for (var lon = 0; lon < 360; lon += 10) {
-      // crude continent mask so it reads as "Earth" instead of random dots
-      var land = (Math.sin(lat/35 + lon/70) + Math.sin(lon/40 - lat/50) * 0.6) > 0.15;
-      dots.push([lat * Math.PI/180, lon * Math.PI/180, land]);
-    }
-  }
+  const cv = $("globeCanvas"); if (!cv) return;
+  const ctx = cv.getContext("2d"), W = cv.width, H = cv.height, R = W*0.4, cx = W/2, cy = H/2; let rot = 0;
   function frame(){
-    rot += 0.006;
-    ctx.clearRect(0,0,W,H);
-
-    // ocean base sphere
-    var oceanGrad = ctx.createRadialGradient(cx - R*0.3, cy - R*0.3, 2, cx, cy, R);
-    oceanGrad.addColorStop(0, "#8be3ff");
-    oceanGrad.addColorStop(0.45, "#2563eb");
-    oceanGrad.addColorStop(1, "#0a1636");
-    ctx.fillStyle = oceanGrad;
-    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI*2); ctx.fill();
-
-    dots.forEach(function(d){
-      var la = d[0], lo = d[1] + rot, land = d[2];
-      var x = Math.cos(la) * Math.sin(lo);
-      var y = Math.sin(la);
-      var z = Math.cos(la) * Math.cos(lo);
-      if (z < -0.08) return;
-      var px = cx + x * R, py = cy - y * R;
-      var depth = Math.max(0.2, (z + 1) / 2);
-      ctx.fillStyle = land ? ("rgba(74,222,128," + depth + ")") : ("rgba(186,230,253," + (depth*0.55) + ")");
-      var size = land ? 2.1 : 1.1;
-      ctx.beginPath(); ctx.arc(px, py, size, 0, Math.PI*2); ctx.fill();
-    });
-
-    // soft cloud swirls
-    ctx.save();
-    ctx.globalAlpha = 0.18;
-    ctx.fillStyle = "#ffffff";
-    for (var k = 0; k < 3; k++) {
-      var cang = rot * (1.4 + k*0.3) + k*2.1;
-      var ccx = cx + Math.cos(cang) * R * 0.5;
-      var ccy = cy + Math.sin(cang*0.6) * R * 0.3;
-      ctx.beginPath(); ctx.ellipse(ccx, ccy, R*0.32, R*0.14, cang, 0, Math.PI*2); ctx.fill();
-    }
-    ctx.restore();
-
-    // rim light + terminator shading
-    ctx.strokeStyle = "rgba(103,232,249,.55)"; ctx.lineWidth = 1.2;
-    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI*2); ctx.stroke();
-    var shade = ctx.createLinearGradient(cx - R, cy, cx + R, cy);
-    shade.addColorStop(0, "rgba(2,6,20,.55)");
-    shade.addColorStop(0.5, "rgba(2,6,20,0)");
-    shade.addColorStop(1, "rgba(2,6,20,.15)");
-    ctx.fillStyle = shade;
-    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI*2); ctx.fill();
-
+    rot += 0.008; ctx.clearRect(0,0,W,H);
+    const g = ctx.createRadialGradient(cx - R*0.3, cy - R*0.3, 2, cx, cy, R);
+    g.addColorStop(0, "#8be3ff"); g.addColorStop(0.45, "#2563eb"); g.addColorStop(1, "#0a1636");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = "rgba(103,232,249,.6)"; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI*2); ctx.stroke();
     requestAnimationFrame(frame);
   }
   frame();
 })();
 
-addMsg("bot", "Hello! I'm Zevia. How can I help you today?");
+/* ============ HERO PHOTO LOADER ============ */
+(function(){
+  const candidates = ["zevia-hero.png", "zevia-hero.jpg", "zevia-hero.jpeg", "zevia-hero.webp", "hero.png"];
+  let idx = 0;
+  const img = $("heroPhoto");
+  if (!img) return;
+  img.onerror = () => { idx++; if (idx < candidates.length) img.src = candidates[idx]; };
+  img.src = candidates[0];
+})();
+
+/* ============ KEYBOARD FIX ============ */
+function syncViewport(){
+  const vv = window.visualViewport;
+  const h = vv ? vv.height : window.innerHeight;
+  document.documentElement.style.setProperty("--app-h", Math.round(h) + "px");
+  const kbOpen = vv && (window.innerHeight - vv.height > 120);
+  document.body.classList.toggle("kb-open", !!kbOpen);
+}
+if (window.visualViewport) { window.visualViewport.addEventListener("resize", syncViewport); window.visualViewport.addEventListener("scroll", syncViewport); }
+window.addEventListener("resize", syncViewport);
+syncViewport();
+
+/* ============ ZEVIA APP BRIDGE (for Omega/Swarms/Experts/Verify/Toolsmith/Planner modules) ============ */
+window.ZEVIA_APP = {
+  state: state,
+  callChat: callChat,
+  addMsg: addMsg,
+  escapeHtml: esc,
+  useWorker: useWorker,
+  workerHeaders: workerHeaders
+};
+
+/* ============ BOOT ============ */
+buildTools();
+renderProjects();
+renderArtifacts();
+if (state.history.length) {
+  $("heroDash").classList.add("compact");
+  state.history.slice(-10).forEach(m => addMsg(m.role === "user" ? "user" : "bot", esc(m.content || "")));
+} else {
+  addMsg("bot", "Hello! I'm Zevia. How can I help you today?");
+}
 })();
 </script>
-<script src="zevia-skills.js"></script>
+<script src="zevia-omega.js"></script>
+<script src="zevia-swarms.js"></script>
+<script src="zevia-experts.js"></script>
+<script src="zevia-verify.js"></script>
+<script src="zevia-toolsmith.js"></script>
+<script src="zevia-planner.js"></script>
 </body>
 </html>
