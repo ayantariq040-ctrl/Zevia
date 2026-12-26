@@ -1035,6 +1035,9 @@ async function sendMessage(forcedText){
   if (!state.pendingAction && window.ZEVIA_EXPERTS && window.ZEVIA_EXPERTS.tryRoute(text)) return;
   if (!state.pendingAction && window.ZEVIA_TOOLSMITH && window.ZEVIA_TOOLSMITH.tryRoute(text)) return;
   if (!state.pendingAction && window.ZEVIA_PLANNER && window.ZEVIA_PLANNER.tryRoute(text)) return;
+  if (!state.pendingAction && window.ZEVIA_OMEGA_V3 && window.ZEVIA_OMEGA_V3.tryRoute(text)) return;
+  if (!state.pendingAction && window.ZEVIA_STUDIO && window.ZEVIA_STUDIO.tryRoute(text)) return;
+  if (!state.pendingAction && window.ZEVIA_PLUGINS_GV && window.ZEVIA_PLUGINS_GV.tryRoute(text)) return;
 
   // Handle special commands first
   const special = await trySpecialCommand(text);
@@ -1344,6 +1347,20 @@ function renderArtifacts(){
   });
 }
 
+function pushArtifact(type, content, title, kind){
+  const a = { type: type, title: title || "ZEVIA Creation", kind: kind || "Design", date: todayLabel() };
+  if (type === "html") {
+    a.content = content;
+    try { a.url = URL.createObjectURL(new Blob([content], { type: "text/html" })); } catch(e) { a.url = "about:blank"; }
+  } else {
+    a.url = content;
+  }
+  state.artifacts.push(a);
+  try { renderArtifacts(); } catch(e) {}
+  try { saveAll(); } catch(e) {}
+  return a;
+}
+
 /* ============ TOOLS SHEET ============ */
 const TOOLS = [
   { label: "Torch", icon: "🔆", cmd: "torch toggle" },
@@ -1523,7 +1540,8 @@ window.ZEVIA_APP = {
   addMsg: addMsg,
   escapeHtml: esc,
   useWorker: useWorker,
-  workerHeaders: workerHeaders
+  workerHeaders: workerHeaders,
+  pushArtifact: pushArtifact
 };
 
 /* ============ BOOT ============ */
@@ -1544,5 +1562,8 @@ if (state.history.length) {
 <script src="zevia-verify.js"></script>
 <script src="zevia-toolsmith.js"></script>
 <script src="zevia-planner.js"></script>
+<script src="zevia-omega-v3.js"></script>
+<script src="zevia-studio.js"></script>
+<script src="zevia-plugins-gv.js"></script>
 </body>
 </html>
